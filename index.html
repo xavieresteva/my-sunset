@@ -1084,7 +1084,6 @@ function render(){
   if(D.pref&&D.pref.necesaria&&D.pref.recibida) done.push(L.pref+' · '+L.received.toLowerCase());
   if(real&&D.rol==='titular'&&!directe&&(D.factura==='recibida'||ui.sent.invoice)) done.push(L.tInv+' · '+L.received.toLowerCase());
   if(needLic&&docsN.licencia>0) done.push(L.tDoc+' · '+L.received.toLowerCase());
-  if(D.cv&&D.cv.enviado) done.push(L.cvTitle+' · '+L.received.toLowerCase());
   var sTasks='<section id="s-viaje"><h2>'+esc(tasks.length?(tasks.length===1?L.miss1:L.missN(tasks.length)):L.allSet)+'</h2>'+
     (tasks.length?tasks.map(function(t){var p=pill(t.due);return '<div class="card"><div class="top"><span class="pill '+p[0]+'">'+esc(p[1])+'</span><div><div class="what">'+esc(t.what)+'</div><div class="when">'+esc(when(t.due))+'</div></div></div><button class="btn" data-go="'+t.go+'">'+esc(t.cta)+'</button></div>'}).join(''):'<div class="okbox">'+esc(L.allSetBox)+'</div>')+
     (done.length?'<details><summary>'+esc(L.done)+' ('+done.length+')</summary><div class="in">'+done.map(function(x){return '<div>✓ '+esc(x)+'</div>'}).join('')+'</div></details>':'')+'</section>';
