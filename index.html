@@ -984,13 +984,17 @@ var DOC_MIME=['application/pdf','image/jpeg','image/png'], DOC_MAX=5000000, DOC_
 /* v2.10 (AEB-ZONA-26): els documents omplerts per a l'armador també poden ser Word o Excel; si el navegador no diu el tipus, es dedueix de l'extensió. */
 var DOC_OFFICE={docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
 function docKinds(){var sd=D&&D.subeDocs&&typeof D.subeDocs==='object'?D.subeDocs:{};return DOC_KINDS.filter(function(k){return sd[k]===true})}
+/* Etiquetes, formats i avís segons el tipus TRIAT (no segons els que la reserva admet): Word i Excel només s'anuncien per als documents omplerts. */
+function docLab(k){var f=k==='formulario';return {who:f?L.docWho2:L.docWho,file:f?L.docFile2:L.docFile,bad:f?L.docBad2:L.docBad,acc:'application/pdf,image/jpeg,image/png'+(f?',.docx,.xlsx,'+DOC_OFFICE.docx+','+DOC_OFFICE.xlsx:'')}}
+function docKindUI(){var ke=document.getElementById('d-kind'),ks=docKinds(),k=ke&&ks.indexOf(ke.value)>=0?ke.value:ks[0],l=docLab(k),a=document.getElementById('d-who-l'),b=document.getElementById('d-file-l'),fe=document.getElementById('d-file');if(a)a.textContent=l.who;if(b)b.textContent=l.file;if(fe){fe.setAttribute('accept',l.acc);fe.value=''}}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='d-kind')docKindUI()});
 function docMime(file,kind){var t=String(file.type||''),e=(/\.([A-Za-z0-9]+)$/.exec(String(file.name||''))||[])[1];e=e?e.toLowerCase():'';if(DOC_MIME.indexOf(t)>=0)return t;if(kind!=='formulario')return '';if(t===DOC_OFFICE.docx||t===DOC_OFFICE.xlsx)return t;return !t&&DOC_OFFICE[e]?DOC_OFFICE[e]:''}
 /* Pujada d'un document (AEB-ZONA-21): el fitxer va al servidor, que el desa en una carpeta privada; la pàgina no el torna a rebre mai. */
 function sendDoc(){
   if(ui.busy||ui.docBusy||!D||D.demo||!LIVE) return;
   var fe=document.getElementById('d-file'), file=fe&&fe.files&&fe.files[0], who=val('d-who'), ke=document.getElementById('d-kind'), kinds=docKinds(), kind=ke&&kinds.indexOf(ke.value)>=0?ke.value:kinds[0];
   if(!kind) return;
-  var mime=file?docMime(file,kind):'', bad=kinds.indexOf('formulario')>=0?L.docBad2:L.docBad;
+  var mime=file?docMime(file,kind):'', bad=docLab(kind).bad;
   if(!file||!who||who.length>200||!mime||file.size>DOC_MAX||file.size<200){toast(bad,5000);return}
   var c0=code(), gen=ui.gen, sig=[kind,who,file.name,file.size,file.lastModified].join('|');
   /* La clau es conserva mentre el fitxer i les dades siguin els mateixos: un reintent no crea un segon document. */
@@ -1005,7 +1009,7 @@ function sendDoc(){
     fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({r:c0,q:O.q,o:O.o,n:1,k:'doc',v:{t:kind,n:who},f:{m:m[1],b:m[2]},picks:[]}),credentials:'omit',cache:'no-store',redirect:'follow',referrerPolicy:'no-referrer',signal:ctl.signal})
      .then(function(r){return r.json()})
      .then(function(j){clearTimeout(tm);if(gen!==ui.gen||code()!==c0)return;ui.docBusy=false;
-       if(j&&j.ok===true){ui.docOp=null;ui.docSent=(ui.docSent||0)+1;keep(render);toast(L.sentOk);refresh()}
+       if(j&&j.ok===true){ui.docOp=null;ui.docSent=ui.docSent||{};ui.docSent[kind]=(ui.docSent[kind]||0)+1;keep(render);toast(L.sentOk);refresh()}   /* per tipus: un formulari enviat no dona la titulació per feta */
        else{keep(render);toast(j&&j.motivo==='limite'?L.sendLimit:j&&j.motivo==='archivo'?bad:L.sendFail,6000)}})
      .catch(function(){clearTimeout(tm);fail()})};
   rd.readAsDataURL(file);
@@ -1025,7 +1029,7 @@ function state(kind){
   else s.innerHTML=head+'<h1>'+esc(L.badTitle)+'</h1><p>'+esc(L.badText)+'</p><a class="btn" href="mailto:'+MAIL+'">'+esc(L.write)+'</a><p class="mono">'+MAIL+'</p>';
 }
 function load(){
-  ui.form=null;ui.sent={};ui.sentAt={};ui.ops={};ui.busy=false;ui.gen=(ui.gen||0)+1;ui.vou=false;ui.faq='';ui.docBusy=false;ui.docOp=null;ui.docSent=0;   /* canvi de reserva: res de l'anterior */
+  ui.form=null;ui.sent={};ui.sentAt={};ui.ops={};ui.busy=false;ui.gen=(ui.gen||0)+1;ui.vou=false;ui.faq='';ui.docBusy=false;ui.docOp=null;ui.docSent={};   /* canvi de reserva: res de l'anterior */
   var nav=(navigator.language||'en').slice(0,2).toLowerCase(); L=T[nav]||T.en;
   var hh=location.hash.replace(/^#/,'');
   if(hh==='demo-grupo'||hh==='demo-titular'){D=demoData(hh==='demo-titular');L=T[ui.lang||D.idioma]||T.en;document.documentElement.lang=ui.lang||D.idioma;render();scrollTo(0,0);return}
@@ -1081,7 +1085,7 @@ function render(){
   /* AEB-ZONA-22: dues tasques que surten d'estats que ja dona el servidor (factura rebuda, documents rebuts). */
   var real=!D.demo&&LIVE, cu0=https((D.crew||{}).url), docsN=D.documentos||{}, sd=D.subeDocs&&typeof D.subeDocs==='object'?D.subeDocs:{}, needLic=real&&sd.licencia===true, needId=real&&sd.id===true, needForm=real&&sd.formulario===true, needDoc=needLic||needId||needForm;
   if(real&&D.rol==='titular'&&!directe&&D.factura!=='recibida'&&!ui.sent.invoice) tasks.push({due:null,what:L.tInv,cta:L.tInvCta,go:'s-datos'});
-  if(needLic&&!(docsN.licencia>0)&&!ui.docSent) tasks.push({due:null,what:L.tDoc,cta:L.tDocCta,go:'c-doc'});
+  if(needLic&&!(docsN.licencia>0)&&!(ui.docSent&&ui.docSent.licencia)) tasks.push({due:null,what:L.tDoc,cta:L.tDocCta,go:'c-doc'});
   var done=pagos.filter(function(p){return p.estado==='recibido'}).map(function(p){return L.payN(p.n,pagos.length)+' · '+L.received.toLowerCase()});
   if(D.crew&&D.crew.estado==='completa') done.push(L.crew+' · '+L.complete.toLowerCase());
   if(D.pref&&D.pref.necesaria&&D.pref.recibida) done.push(L.pref+' · '+L.received.toLowerCase());
@@ -1105,12 +1109,12 @@ function render(){
   var pf=D.pref||{}, prefBlock=pf.necesaria?'<div class="card"><div class="top"><span class="pill '+(pf.recibida?'green':'amber')+'">'+esc(pf.recibida?L.received:L.pending)+'</span><div><div class="what">'+esc(L.pref)+'</div><div class="when">'+esc(pf.recibida?L.prefDone:L.prefTxt)+'</div></div></div>'+'</div>':'';
   var FORMS=!!D.demo||LIVE;
   /* Còpia de la titulació i/o del document d'identitat: només els tipus que el servidor diu que aquesta reserva admet (subeDocs). */
-  var nDocs=(docsN.licencia||0)+(docsN.id||0)+(docsN.formulario||0), dKinds=real?docKinds():[], dLab={licencia:L.docLic,id:L.docId,formulario:L.docForm};
+  var nDocs=(docsN.licencia||0)+(docsN.id||0)+(docsN.formulario||0), dKinds=real?docKinds():[], dLab={licencia:L.docLic,id:L.docId,formulario:L.docForm}, dL=docLab(dKinds[0]);   /* el desplegable comença pel primer tipus */
   var docBlock=needDoc?'<div class="card" id="c-doc"><div class="top"><span class="pill '+(nDocs?'grey':'amber')+'">'+esc(nDocs?L.toConfirm:L.pending)+'</span><div><div class="what">'+esc(needForm?L.docUp:needLic?L.docT:L.docId)+'</div><div class="when">'+esc([needLic?L.docTxt:'',needId?L.docIdTxt:'',needForm?L.docFormTxt:''].filter(Boolean).join(' '))+'</div></div></div>'+
     (nDocs?'<div class="note">'+esc(L.docHave(nDocs))+'</div>':'')+
     '<div class="docform">'+(dKinds.length>1?'<label class="field">'+esc(L.docKind)+'<select id="d-kind">'+dKinds.map(function(k){return '<option value="'+k+'">'+esc(dLab[k])+'</option>'}).join('')+'</select></label>':'')+
-    '<label class="field">'+esc(needForm?L.docWho2:L.docWho)+' *<input id="d-who" maxlength="200" autocomplete="off"></label>'+
-    '<label class="field">'+esc(needForm?L.docFile2:L.docFile)+' *<input id="d-file" type="file" accept="application/pdf,image/jpeg,image/png'+(needForm?',.docx,.xlsx,'+DOC_OFFICE.docx+','+DOC_OFFICE.xlsx:'')+'"></label>'+
+    '<label class="field"><span id="d-who-l">'+esc(dL.who)+'</span> *<input id="d-who" maxlength="200" autocomplete="off"></label>'+
+    '<label class="field"><span id="d-file-l">'+esc(dL.file)+'</span> *<input id="d-file" type="file" accept="'+dL.acc+'"></label>'+
     '<div class="when">'+esc(L.docPriv)+'</div><div class="choice"><button class="go" data-doc'+(ui.docBusy?' disabled':'')+'>'+esc(ui.docBusy?L.sending:L.docSend)+'</button></div></div></div>':'';
   /* Voucher: només si el servidor el dona per a aquesta reserva. Tot el que hi surt ja és a la pàgina. */
   var vrow=function(k,t){return t?'<dt>'+esc(k)+'</dt><dd>'+t+'</dd>':''};
