@@ -1230,10 +1230,15 @@ function render(){
     (c.baseContacto||bt?'<div class="row"><div class="l">'+esc(L.contact)+(c.baseContacto?'<small>'+esc(c.baseContacto)+'</small>':'')+'</div>'+(bt?'<div class="r"><a class="copy mono" href="tel:'+esc(bt)+'">'+esc(c.baseTelefono)+'</a></div>':'')+'</div>':'');
   var trip=(c.tripulacion||[]).map(function(p){var t=tel(p.telefono);return '<div class="row"><div class="l">'+esc(p.rol||'')+(p.nombre?': '+esc(p.nombre):'')+(p.idiomas?'<small>'+esc(p.idiomas)+'</small>':'')+'</div>'+(t?'<div class="r"><a class="copy mono" href="tel:'+esc(t)+'">'+esc(p.telefono)+'</a></div>':'')+'</div>'}).join('');
   var extras=(c.extras||[]).map(function(x){return '<div class="row"><div class="l">'+esc(x.texto)+(x.donde?'<small>'+esc(x.donde)+'</small>':'')+'</div>'+(x.estado?'<div class="r"><span class="pill green">'+esc(cap(x.estado))+'</span></div>':'')+'</div>'}).join('');
-  var docs=(c.docs||[]).filter(function(x){return https(x.url)}).map(function(x){return '<div class="row"><div class="l">'+esc(x.titulo)+'</div><div class="r"><a class="copy" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(L.open)+'</a></div></div>'}).join('');
+  /* La guia de la base va al bloc «La base»; la resta, a «Documents», just sota les tasques (Xavier, 10/12/2026). */
+  var isBaseDoc=function(x){return x.tipo==='base'||(!x.tipo&&/\bbase\b/i.test(x.titulo||''))};
+  var docRow=function(x){return '<div class="row"><div class="l">'+esc(x.titulo)+'</div><div class="r"><a class="copy" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(L.open)+'</a></div></div>'};
+  var docsOk=(c.docs||[]).filter(function(x){return https(x.url)});
+  var baseDocs=docsOk.filter(isBaseDoc).map(docRow).join('');
+  var docs=docsOk.filter(function(x){return !isBaseDoc(x)}).map(docRow).join('');
   var barco=(c.barco||[]).slice(0,6).map(function(x){return '<div class="row"><div class="l">'+esc(x.texto)+'</div></div>'}).join('');
   var ofrecidos=(c.ofrecidos||[]).map(function(x,i){return '<div class="row"><div class="l">'+esc(x.texto)+'<small>'+esc(x.precio||L.consult)+(x.plazo?' · '+esc(x.plazo):'')+'</small></div><div class="r">'+(platE?'<a class="copy" href="'+esc(cu)+'" target="_blank" rel="noopener noreferrer">'+esc(L.ask)+'</a>':FORMS?'<button class="copy" data-open="extra" data-pick="'+i+'">'+esc(L.ask)+'</button>':'')+'</div></div>'}).join('');
-  var sBase='<section id="s-base"><h2>'+esc(L.base)+'</h2><div class="rows">'+baseRows+'</div>'+
+  var sBase='<section id="s-base"><h2>'+esc(L.base)+'</h2><div class="rows">'+baseRows+baseDocs+'</div>'+
     (trip?'<h2>'+esc(L.crewTitle)+'</h2><div class="rows">'+trip+'</div>':(v.patron==='si'?'<div class="card"><div class="top"><span class="pill grey">'+esc(L.pending)+'</span><div><div class="what">'+esc(L.skTbd)+'</div><div class="when">'+esc(L.skTbdTxt)+'</div></div></div></div>':'')+(v.azafata==='si'?'<div class="card"><div class="top"><span class="pill grey">'+esc(L.pending)+'</span><div><div class="what">'+esc(L.hoTbd)+'</div><div class="when">'+esc(L.hoTbdTxt)+'</div></div></div></div>':''))+
     (barco?'<h2>'+esc(L.boat)+'</h2><div class="rows">'+barco+'</div>'+(https(c.barcoFicha)?'<a class="btn ghost" href="'+esc(c.barcoFicha)+'" target="_blank" rel="noopener noreferrer">'+esc(L.boatSheet)+'</a>':''):'')+
     (c.itinerario&&https(c.itinerario.url)?'<h2>'+esc(L.itin)+'</h2><div class="rows"><div class="row"><div class="l">'+esc(c.itinerario.titulo||L.itin)+'<small>'+esc(L.itinNote)+'</small></div><div class="r"><a class="copy" href="'+esc(c.itinerario.url)+'" target="_blank" rel="noopener noreferrer">'+esc(L.open)+'</a></div></div></div>':'')+
@@ -1242,7 +1247,8 @@ function render(){
     '<details><summary>'+esc(L.late)+'</summary><div class="in">'+esc(L.lateA)+'</div></details><details><summary>'+esc(L.bring)+'</summary><div class="in">'+esc(L.bringA)+'</div></details>'+
     (extras?'<h2>'+esc(L.extras)+'</h2><div class="rows">'+extras+'</div>':'')+
     (ofrecidos?'<h2 id="s-extras">'+esc(L.offered)+'</h2><div class="rows">'+ofrecidos+'</div>'+((ui.form&&ui.form.k==='extra')||ui.sent.extra?'<div class="card">'+formBox('extra',L.chExtra)+'</div>':''):'')+
-    (docs?'<h2>'+esc(L.docs)+'</h2><div class="rows">'+docs+'</div>'+(directe?'':'<details><summary>'+esc(L.whyOwner)+'</summary><div class="in">'+esc(L.whyOwnerA)+'</div></details>'):'')+'</section>';
+    '</section>';
+  var sDocs=docs?'<section id="s-docs"><h2>'+esc(L.docs)+'</h2><div class="rows">'+docs+'</div>'+(directe?'':'<details><summary>'+esc(L.whyOwner)+'</summary><div class="in">'+esc(L.whyOwnerA)+'</div></details>')+'</section>':'';
 
   var fq=faqItems(directe), sFaq='<section id="s-faq"><h2>'+esc(L.faqT)+'</h2><input class="faqq" id="faq-q" type="search" maxlength="60" autocomplete="off" placeholder="'+esc(L.faqPh)+'" aria-label="'+esc(L.faqT)+'" value="'+esc(ui.faq||'')+'"><div id="faq-l">'+
     fq.map(function(q){return '<details'+(faqMatch(ui.faq||'',q)?'':' hidden')+'><summary>'+esc(q[0])+'</summary><div class="in">'+esc(q[1])+'</div></details>'}).join('')+'</div><div class="note" id="faq-0"'+(fq.some(function(q){return faqMatch(ui.faq||'',q)})?' hidden':'')+'>'+esc(L.faqNone)+'</div></section>';
@@ -1265,7 +1271,7 @@ function render(){
     formBox('invoice',D.factura==='recibida'?L.invChange:L.invCta,'',D.factura!=='recibida')+'</div>'+
     (D.facturaLista?'<div class="card" id="c-fac"><div class="what">'+esc(L.invReadyT)+'</div><div class="when">'+esc(D.facturaLista==='pedida'&&!ui.form?L.invAsked:L.invReadyTxt)+'</div>'+(D.facturaLista==='pedida'&&!ui.sent.invoiceSend&&!(ui.form&&ui.form.k==='invoiceSend')?'':formBox('invoiceSend',L.invReadyCta,'',true))+'</div>':'')+'</section>';
   var sFri=typeof D.amigo==='string'&&/^[A-Z0-9][A-Z0-9-]{3,23}$/.test(D.amigo)?'<section id="s-amigo"><h2>'+esc(L.friT)+'</h2><div class="card">'+L.friTxt.map(function(x){return '<div class="when">'+esc(x)+'</div>'}).join('')+'<div class="rows"><div class="row"><div class="l"><small>'+esc(L.friCode)+'</small><span class="code" id="fri-code">'+esc(D.amigo)+'</span></div><div class="r"><button class="copy" data-copy="fri-code">'+esc(L.copy||'Copy')+'</button></div></div></div></div></section>':'';
-  $('#app').innerHTML=sTasks+sPrep+sPay+sBase+sDatos+comBlock()+sGrupo+sFri+sFaq+sHelp;
+  $('#app').innerHTML=sTasks+sDocs+sPrep+sPay+sBase+sDatos+comBlock()+sGrupo+sFri+sFaq+sHelp;
   var ids=['s-viaje','s-preparar','s-pagos','s-base','s-ayuda'];
   $('#nav .wrap').innerHTML=L.nav.map(function(n,i){return '<button data-go="'+ids[i]+'">'+esc(n)+'</button>'}).join('');
 }
