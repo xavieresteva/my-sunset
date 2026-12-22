@@ -103,7 +103,7 @@ nav button:hover{color:var(--ink)}
 #idx button.on{color:var(--ink);font-weight:600;border-left-color:var(--ink)}
 #idx.open{display:block;position:fixed;left:12px;right:12px;bottom:calc(62px + env(safe-area-inset-bottom,0px));max-height:60vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:6}
 nav button.ix{flex:0 0 46px;font-size:17px;overflow:visible}
-@media (min-width:1080px){#idx{display:block;position:fixed;top:96px;left:max(16px,calc(50% - 300px - 250px));width:210px;max-height:calc(100vh - 140px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;z-index:4}#idx.open{position:fixed;left:max(16px,calc(50% - 300px - 250px));right:auto;bottom:auto;top:96px;width:210px;max-height:calc(100vh - 140px);box-shadow:none}nav button.ix{display:none}}
+@media (min-width:1080px){#idx{display:block;position:fixed;top:var(--idx-top,96px);left:max(16px,calc(50% - 300px - 250px));width:210px;max-height:calc(100vh - var(--idx-top,96px) - 44px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;z-index:4}#idx.open{position:fixed;left:max(16px,calc(50% - 300px - 250px));right:auto;bottom:auto;top:var(--idx-top,96px);width:210px;max-height:calc(100vh - var(--idx-top,96px) - 44px);box-shadow:none}nav button.ix{display:none}}
 
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;max-width:min(92vw,480px);z-index:9;text-align:center}
 
@@ -1303,11 +1303,15 @@ function buildIdx(){
   idxSpy();
 }
 function idxSpy(){
+  // L'índex lateral (pantalles grans) no ha de tapar la capçalera: comença sota seu i, en baixar, es queda a 96 px de dalt.
+  var hb=document.getElementById('heroBox'),ib=document.getElementById('idx');
+  if(hb&&ib) ib.style.setProperty('--idx-top',Math.max(96,Math.round(hb.getBoundingClientRect().bottom)+26)+'px');
   var bs=[].slice.call(document.querySelectorAll('#idx button')),cur=null;
   bs.forEach(function(b){var el=document.getElementById(b.dataset.go); if(el&&el.getBoundingClientRect().top<=120) cur=b});
   bs.forEach(function(b){var on=b===cur;b.classList.toggle('on',on); if(on) b.setAttribute('aria-current','location'); else b.removeAttribute('aria-current')});
 }
 window.addEventListener('scroll',function(){idxSpy()},{passive:true});
+window.addEventListener('resize',function(){idxSpy()},{passive:true});
 document.addEventListener('keydown',function(e){var bx=document.getElementById('idx'); if(e.key==='Escape'&&bx&&bx.classList.contains('open')) idxClose(true)});
 
 document.addEventListener('click',function(e){
