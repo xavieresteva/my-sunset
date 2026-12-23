@@ -207,6 +207,11 @@ details .in{padding:0 18px 16px;font-size:14.5px}
 .tl li.nx .dot{border-color:var(--sun);box-shadow:0 0 0 4px rgba(201,154,114,.22);color:var(--sun)}
 .tl b{font-weight:500;text-wrap:balance}
 .tl small{font-size:11px;color:rgba(244,239,233,.62);font-variant-numeric:tabular-nums}
+/* v3.1 foto del barco */
+.boatpic{margin:20px 0 0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9;background:#0A2836}
+.boatpic img{width:100%;height:100%;object-fit:cover;display:block}
+.boatpic+.tiles{margin-top:12px}
+@media (min-width:720px){.boatpic{aspect-ratio:21/9}}
 /* accessos rapids */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;position:relative;z-index:2}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 12px 12px;box-shadow:var(--shadow);min-width:0;font:inherit;transition:transform .15s,border-color .15s}
@@ -303,7 +308,7 @@ es:{locale:'es-ES',loading:'Cargando tu viaje…',
  byCard:'Pagar con tarjeta',cardAsk:'Quiero pagar con tarjeta',cardInfo:function(a,b){return '<strong>Con tarjeta: '+a+'</strong> ('+b+' + '+String(CARD_FEE).replace('.',',')+' %). Al confirmar preparamos el enlace de pago seguro. Aparecerá aquí en un máximo de 48 h y te avisaremos.'},
  confirm:'Confirmar',cancel:'Cancelar',cardMsg:function(v,a){return 'Hola, quiero pagar con tarjeta el pago de '+v+'. Importe con tarjeta: '+a+'.'},
  atBase:'Se paga en la base',deposit:'¿Qué es la fianza?',depositA:'En el check-in el armador suele bloquear el importe en una tarjeta de crédito (si la fianza es alta puede hacer falta más de una). Lo habitual es que no se cobre: se bloquea y se libera al terminar el chárter si no hay daños, y el desbloqueo puede tardar unos días. Las condiciones exactas son las del contrato del armador. Si tienes dudas o tarda en liberarse, escríbenos y lo gestionamos con él.',
- base:'La base',route:'Cómo llegar',emb:'Embarque',dis:'Desembarque',contact:'Contacto en la base',
+ base:'La base',route:'Cómo llegar',cal:'Añadir al calendario',emb:'Embarque',dis:'Desembarque',contact:'Contacto en la base',
  crewTitle:'Tu tripulación',late:'¿Y si mi vuelo se retrasa?',lateA:'Avisa al contacto de la base: ellos organizan vuestra llegada. Si no contestan, escríbenos.',
  bring:'¿Qué llevamos?',bringA:'Bolsas blandas en lugar de maletas rígidas, calzado de suela clara y protección solar.',
  extras:'Extras',docs:'Documentos',open:'Abrir',
@@ -371,7 +376,7 @@ ca:{locale:'ca-ES',loading:'Carregant el teu viatge…',
  byCard:'Pagar amb targeta',cardAsk:'Vull pagar amb targeta',cardInfo:function(a,b){return '<strong>Amb targeta: '+a+'</strong> ('+b+' + '+String(CARD_FEE).replace('.',',')+' %). En confirmar preparem l\'enllaç de pagament segur. Apareixerà aquí en un màxim de 48 h i t\'avisarem.'},
  confirm:'Confirmar',cancel:'Cancel·lar',cardMsg:function(v,a){return 'Hola, vull pagar amb targeta el pagament de '+v+'. Import amb targeta: '+a+'.'},
  atBase:'Es paga a la base',deposit:'Què és la fiança?',depositA:'Al check-in l\'armador acostuma a bloquejar l\'import en una targeta de crèdit (si la fiança és alta pot caldre més d\'una). El més habitual és que no es cobri: es bloqueja i s\'allibera en acabar el xàrter si no hi ha danys, i el desbloqueig pot trigar uns dies. Les condicions exactes són les del contracte de l\'armador. Si tens dubtes o triga a alliberar-se, escriu-nos i ho gestionem amb ell.',
- base:'La base',route:'Com arribar-hi',emb:'Embarcament',dis:'Desembarcament',contact:'Contacte a la base',
+ base:'La base',route:'Com arribar-hi',cal:'Afegir al calendari',emb:'Embarcament',dis:'Desembarcament',contact:'Contacte a la base',
  crewTitle:'La teva tripulació',late:'I si el meu vol s\'endarrereix?',lateA:'Avisa el contacte de la base: ells organitzen la vostra arribada. Si no contesten, escriu-nos.',
  bring:'Què portem?',bringA:'Bosses toves en lloc de maletes rígides, calçat de sola clara i protecció solar.',
  extras:'Extres',docs:'Documents',open:'Obrir',
@@ -439,7 +444,7 @@ en:{locale:'en-GB',loading:'Loading your trip…',
  byCard:'Pay by card',cardAsk:'I want to pay by card',cardInfo:function(a,b){return '<strong>By card: '+a+'</strong> ('+b+' + '+CARD_FEE+'%). When you confirm, we prepare the secure payment link. It will appear here within 48 h and we will let you know.'},
  confirm:'Confirm',cancel:'Cancel',cardMsg:function(v,a){return 'Hello, I would like to pay by card the payment of '+v+'. Card amount: '+a+'.'},
  atBase:'Payable at the base',deposit:'What is the security deposit?',depositA:'At check-in the owner usually blocks the amount on a credit card (with a high deposit more than one card may be needed). It is normally not charged: it is held and released at the end of the charter if there is no damage, and the release can take a few days. The exact terms are those of the owner\'s contract. If you have any doubt or the release takes long, write to us and we will sort it out with the owner.',
- base:'The base',route:'Directions',emb:'Boarding',dis:'Disembarking',contact:'Contact at the base',
+ base:'The base',route:'Directions',cal:'Add to calendar',emb:'Boarding',dis:'Disembarking',contact:'Contact at the base',
  crewTitle:'Your crew',late:'What if my flight is delayed?',lateA:'Tell the contact at the base: they organise your arrival. If they do not answer, message us.',
  bring:'What should we bring?',bringA:'Soft bags instead of hard suitcases, light-soled shoes and sun protection.',
  extras:'Extras',docs:'Documents',open:'Open',
@@ -507,7 +512,7 @@ fr:{locale:'fr-FR',loading:'Chargement de votre voyage…',
  byCard:'Payer par carte',cardAsk:'Je veux payer par carte',cardInfo:function(a,b){return '<strong>Par carte : '+a+'</strong> ('+b+' + '+String(CARD_FEE).replace('.',',')+' %). Après confirmation, nous préparons le lien de paiement sécurisé. Il apparaîtra ici sous 48 h et nous vous préviendrons.'},
  confirm:'Confirmer',cancel:'Annuler',cardMsg:function(v,a){return 'Bonjour, je veux payer par carte le paiement de '+v+'. Montant par carte : '+a+'.'},
  atBase:'À payer à la base',deposit:'Qu\'est-ce que la caution ?',depositA:'Au check-in, l\'armateur bloque généralement le montant sur une carte de crédit (si la caution est élevée, plusieurs cartes peuvent être nécessaires). En règle générale elle n\'est pas débitée : elle est bloquée puis libérée à la fin de la location s\'il n\'y a pas de dommages, et la libération peut prendre quelques jours. Les conditions exactes sont celles du contrat de l\'armateur. En cas de doute ou si la libération tarde, écrivez-nous et nous voyons cela avec lui.',
- base:'La base',route:'Comment s\'y rendre',emb:'Embarquement',dis:'Débarquement',contact:'Contact à la base',
+ base:'La base',route:'Comment s\'y rendre',cal:'Ajouter au calendrier',emb:'Embarquement',dis:'Débarquement',contact:'Contact à la base',
  crewTitle:'Votre équipage',late:'Et si mon vol a du retard ?',lateA:'Prévenez le contact de la base : c\'est lui qui organise votre arrivée. S\'il ne répond pas, écrivez-nous.',
  bring:'Que faut-il emporter ?',bringA:'Des sacs souples plutôt que des valises rigides, des chaussures à semelle claire et de la protection solaire.',
  extras:'Extras',docs:'Documents',open:'Ouvrir',
@@ -575,7 +580,7 @@ de:{locale:'de-DE',loading:'Ihre Reise wird geladen…',
  byCard:'Mit Karte zahlen',cardAsk:'Ich möchte mit Karte zahlen',cardInfo:function(a,b){return '<strong>Mit Karte: '+a+'</strong> ('+b+' + '+String(CARD_FEE).replace('.',',')+' %). Nach der Bestätigung bereiten wir den sicheren Zahlungslink vor. Er erscheint hier innerhalb von 48 Stunden, und wir benachrichtigen Sie.'},
  confirm:'Bestätigen',cancel:'Abbrechen',cardMsg:function(v,a){return 'Hallo, ich möchte die Zahlung von '+v+' mit Karte zahlen. Betrag mit Karte: '+a+'.'},
  atBase:'Zahlbar an der Basis',deposit:'Was ist die Kaution?',depositA:'Beim Check-in blockiert der Vercharterer den Betrag in der Regel auf einer Kreditkarte (bei hoher Kaution können mehrere Karten nötig sein). Üblicherweise wird nichts abgebucht: Der Betrag wird blockiert und nach dem Törn freigegeben, wenn kein Schaden vorliegt; die Freigabe kann einige Tage dauern. Maßgeblich sind die Bedingungen im Vertrag des Vercharterers. Bei Fragen oder wenn die Freigabe auf sich warten lässt, schreiben Sie uns, wir klären es mit ihm.',
- base:'Die Basis',route:'Anfahrt',emb:'Übernahme',dis:'Rückgabe',contact:'Kontakt an der Basis',
+ base:'Die Basis',route:'Anfahrt',cal:'Zum Kalender hinzufügen',emb:'Übernahme',dis:'Rückgabe',contact:'Kontakt an der Basis',
  crewTitle:'Ihre Crew',late:'Und wenn mein Flug Verspätung hat?',lateA:'Informieren Sie den Kontakt an der Basis: Er organisiert Ihre Ankunft. Wenn er nicht antwortet, schreiben Sie uns.',
  bring:'Was nehmen wir mit?',bringA:'Weiche Taschen statt Hartschalenkoffer, Schuhe mit heller Sohle und Sonnenschutz.',
  extras:'Extras',docs:'Dokumente',open:'Öffnen',
@@ -643,7 +648,7 @@ it:{locale:'it-IT',loading:'Caricamento del tuo viaggio…',
  byCard:'Pagare con carta',cardAsk:'Voglio pagare con carta',cardInfo:function(a,b){return '<strong>Con carta: '+a+'</strong> ('+b+' + '+String(CARD_FEE).replace('.',',')+' %). Dopo la conferma prepariamo il link di pagamento sicuro. Comparirà qui entro 48 ore e ti avviseremo.'},
  confirm:'Conferma',cancel:'Annulla',cardMsg:function(v,a){return 'Ciao, voglio pagare con carta il pagamento di '+v+'. Importo con carta: '+a+'.'},
  atBase:'Si paga alla base',deposit:'Che cos\'è la cauzione?',depositA:'Al check-in l\'armatore di solito blocca l\'importo su una carta di credito (se la cauzione è alta può servirne più di una). Di norma non viene addebitata: si blocca e si sblocca a fine charter se non ci sono danni, e lo sblocco può richiedere alcuni giorni. Le condizioni esatte sono quelle del contratto dell\'armatore. Se hai dubbi o lo sblocco tarda, scrivici e lo gestiamo con lui.',
- base:'La base',route:'Come arrivare',emb:'Imbarco',dis:'Sbarco',contact:'Contatto alla base',
+ base:'La base',route:'Come arrivare',cal:'Aggiungi al calendario',emb:'Imbarco',dis:'Sbarco',contact:'Contatto alla base',
  crewTitle:'Il tuo equipaggio',late:'E se il mio volo è in ritardo?',lateA:'Avvisa il contatto della base: è lui che organizza il vostro arrivo. Se non risponde, scrivici.',
  bring:'Cosa portiamo?',bringA:'Borse morbide invece di valigie rigide, scarpe con suola chiara e protezione solare.',
  extras:'Extra',docs:'Documenti',open:'Apri',
@@ -711,7 +716,7 @@ pt:{locale:'pt-BR',loading:'Carregando a sua viagem…',
  byCard:'Pagar com cartão',cardAsk:'Quero pagar com cartão',cardInfo:function(a,b){return '<strong>Com cartão: '+a+'</strong> ('+b+' + '+String(CARD_FEE).replace('.',',')+' %). Ao confirmar, preparamos o link de pagamento seguro. Ele aparecerá aqui em até 48 h e avisaremos você.'},
  confirm:'Confirmar',cancel:'Cancelar',cardMsg:function(v,a){return 'Olá, quero pagar com cartão o pagamento de '+v+'. Valor com cartão: '+a+'.'},
  atBase:'Paga-se na base',deposit:'O que é a caução?',depositA:'No check-in o armador costuma bloquear o valor em um cartão de crédito (se a caução for alta pode ser preciso mais de um). O normal é não haver cobrança: o valor fica bloqueado e é liberado ao fim do charter se não houver danos, e a liberação pode levar alguns dias. As condições exatas são as do contrato do armador. Se tiver dúvidas ou a liberação demorar, escreva para nós e resolvemos com ele.',
- base:'A base',route:'Como chegar',emb:'Embarque',dis:'Desembarque',contact:'Contato na base',
+ base:'A base',route:'Como chegar',cal:'Adicionar ao calendário',emb:'Embarque',dis:'Desembarque',contact:'Contato na base',
  crewTitle:'A sua tripulação',late:'E se o meu voo atrasar?',lateA:'Avise o contato da base: são eles que organizam a chegada de vocês. Se não responderem, escreva para nós.',
  bring:'O que levar?',bringA:'Bolsas macias em vez de malas rígidas, calçado com sola clara e protetor solar.',
  extras:'Extras',docs:'Documentos',open:'Abrir',
@@ -1237,7 +1242,7 @@ function render(){
             : d===1 ? '<strong>1</strong><span>'+esc(L.d1)+(c.checkin?' · '+esc(L.checkin)+' '+esc(c.checkin):'')+'</span>'
             : d===0 ? '<span>'+esc(L.d0)+(c.checkin?' · '+esc(L.checkin)+' '+esc(c.checkin):'')+'</span>' : '<span>'+esc(L.sailing)+'</span>';
   $('#hero').innerHTML='<div class="brand">Sunset Luxury Yacht</div>'+title(v)+'<div class="facts">'+facts.join('')+'</div><p class="count">'+count+'</p>';
-  var hb=$('#heroBox'), ph=https(D.foto); hb.classList.toggle('photo',!!ph); hb.style.backgroundImage=ph?'linear-gradient(180deg,rgba(11,43,60,.55),rgba(11,43,60,.88)),url("'+ph+'")':'';
+  var ph=https(D.foto); /* v3.1: la foto del barco va en un marc propi sota la capçalera, mai de fons sota el text */
 
   /* Tasques: només les que envia el servidor. */
   var tasks=(D.tareas||[]).map(function(t){
@@ -1349,9 +1354,9 @@ function render(){
   /* Base, tripulació, extres, documents */
   var map=https(c.baseMapa), bt=tel(c.baseTelefono);
   var baseRows='<div class="row"><div class="l">'+esc(v.base)+(c.baseDireccion?'<small>'+esc(c.baseDireccion)+'</small>':'')+'</div>'+(map?'<div class="r"><a class="copy" href="'+esc(map)+'" target="_blank" rel="noopener noreferrer">'+esc(L.route)+'</a></div>':'')+'</div>'+
-    '<div class="row"><div class="l">'+esc(L.emb)+'<small>'+esc(cap(fw(a)))+(c.checkin?', '+esc(c.checkin):'')+'</small></div><div class="r">'+esc(L.dis)+'<small>'+esc(cap(fw(b)))+(c.checkout?', '+esc(c.checkout):'')+'</small></div></div>'+
+    '<div class="row"><div class="l">'+esc(L.emb)+'<small>'+esc(cap(fw(a)))+(c.checkin?', '+esc(c.checkin):'')+'</small>'+(a?'<button class="copy" type="button" id="calBtn" style="margin-top:8px">'+esc(L.cal)+'</button>':'')+'</div><div class="r">'+esc(L.dis)+'<small>'+esc(cap(fw(b)))+(c.checkout?', '+esc(c.checkout):'')+'</small></div></div>'+
     (c.baseContacto||bt?'<div class="row"><div class="l">'+esc(L.contact)+(c.baseContacto?'<small>'+esc(c.baseContacto)+'</small>':'')+'</div>'+(bt?'<div class="r"><a class="copy mono" href="tel:'+esc(bt)+'">'+esc(c.baseTelefono)+'</a></div>':'')+'</div>':'');
-  var trip=(c.tripulacion||[]).map(function(p){var t=tel(p.telefono);return '<div class="row"><div class="l">'+esc(p.rol||'')+(p.nombre?': '+esc(p.nombre):'')+(p.idiomas?'<small>'+esc(p.idiomas)+'</small>':'')+'</div>'+(t?'<div class="r"><a class="copy mono" href="tel:'+esc(t)+'">'+esc(p.telefono)+'</a></div>':'')+'</div>'}).join('');
+  var trip=(c.tripulacion||[]).map(function(p){var t=tel(p.telefono);return '<div class="row"><div class="l">'+esc(p.rol||'')+(p.nombre?': '+esc(p.nombre):'')+(p.idiomas?'<small>'+esc(p.idiomas)+'</small>':'')+'</div>'+(t?'<div class="r"><a class="copy mono" href="tel:'+esc(t)+'">'+esc(p.telefono)+'</a>'+(/^\+\d{8,15}$/.test(t)?' <a class="copy" href="https://wa.me/'+t.slice(1)+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':'')+'</div>':'')+'</div>'}).join('');
   var extras=(c.extras||[]).map(function(x){return '<div class="row"><div class="l">'+esc(x.texto)+(x.donde?'<small>'+esc(x.donde)+'</small>':'')+'</div>'+(x.estado?'<div class="r"><span class="pill green">'+esc(cap(x.estado))+'</span></div>':'')+'</div>'}).join('');
   /* La guia de la base va al bloc «La base»; la resta, a «Documents», just sota les tasques (Xavier, 10/12/2026). */
   var isBaseDoc=function(x){return x.tipo==='base'||(!x.tipo&&/\bbase\b/i.test(x.titulo||''))};
@@ -1402,7 +1407,9 @@ function render(){
     tile('s-base','base',L.nav[3],v.base)+
     (ofrecidos?tile('s-extras','extra',L.extras,(c.ofrecidos[0]||{}).texto):'')+
     tile('s-ayuda','help',L.help,'WhatsApp')+'</div>';
-  $('#app').innerHTML=tiles+sTasks+sDocs+sPrep+sPay+sIns+sBase+sDatos+comBlock()+sGrupo+sFri+sFaq+sHelp;
+  var sFoto=ph?'<figure class="boatpic" hidden><img alt="'+esc(c.barcoNombre||v.barco||'')+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(ph)+'"></figure>':'';
+  $('#app').innerHTML=sFoto+tiles+sTasks+sDocs+sPrep+sPay+sIns+sBase+sDatos+comBlock()+sGrupo+sFri+sFaq+sHelp;
+  (function(){var fg=document.querySelector('.boatpic');if(!fg)return;var im=fg.querySelector('img');var ok=function(){if(im.naturalWidth>=1200&&im.naturalHeight>=600)fg.hidden=false;else fg.remove()};if(im.complete)ok();else{im.onload=ok;im.onerror=function(){fg.remove()}}})();
   var ids=['s-viaje','s-preparar','s-pagos','s-base','s-ayuda'];
   var nic=['sail','prep','pay','base','help'], ixl=IDXL[document.documentElement.lang]||IDXL.en;
   $('#nav .wrap').innerHTML=L.nav.map(function(n,i){return '<button data-go="'+ids[i]+'">'+ico(nic[i])+'<span>'+esc(n)+'</span></button>'}).join('')+'<button class="ix" data-idx aria-label="'+esc(ixl)+'" aria-controls="idx" aria-expanded="false">'+ico('menu')+'<span>'+esc(ixl)+'</span></button>';
@@ -1437,7 +1444,19 @@ window.addEventListener('scroll',function(){idxSpy()},{passive:true});
 window.addEventListener('resize',function(){idxSpy()},{passive:true});
 document.addEventListener('keydown',function(e){var bx=document.getElementById('idx'); if(e.key==='Escape'&&bx&&bx.classList.contains('open')) idxClose(true)});
 
+/* v3.1: embarcament al calendari (.ics generat al navegador, sense enviar res enlloc) */
+function icsDown(){try{if(!D)return;var v=D.viaje,c=D.contenido||{},a=date(v.inicio),b=date(v.fin);if(!a)return;
+  var p2=function(n){return (n<10?'0':'')+n},ymd=function(d){return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())};
+  var hm=/^(\d{1,2}):(\d{2})/.exec(c.checkin||''),st,en;
+  if(hm){st=';VALUE=DATE-TIME:'+ymd(a)+'T'+p2(+hm[1])+hm[2]+'00';var h2=(+hm[1]+1)%24;en=';VALUE=DATE-TIME:'+ymd(a)+'T'+p2(h2)+hm[2]+'00'}
+  else{st=';VALUE=DATE:'+ymd(a);var n=new Date(a.getFullYear(),a.getMonth(),a.getDate()+1);en=';VALUE=DATE:'+ymd(n)}
+  var x=function(t){return String(t||'').replace(/[\\;,]/g,function(m){return '\\'+m}).replace(/\r?\n/g,'\\n')};
+  var name=c.barcoNombre||v.barco||'Charter',loc=[v.base,c.baseDireccion].filter(Boolean).join(', ');
+  var desc=[c.baseContacto,c.baseTelefono,https(c.baseMapa)].filter(Boolean).join(' · ');
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sunset Luxury Yacht//Zona//EN','BEGIN:VEVENT','UID:'+ymd(a)+'-'+Date.now()+'@my.sunsetluxuryyacht.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART'+st,'DTEND'+en,'SUMMARY:'+x(name+' · '+(v.base||'')),'LOCATION:'+x(loc),'DESCRIPTION:'+x(desc),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var u=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download='charter.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(_){}}
 document.addEventListener('click',function(e){
+  if(e.target&&e.target.id==='calBtn'){icsDown();return}
   var b=e.target.closest('button'); if(!b) return; var d=b.dataset;
   if(ui.busy&&(d.open||d.next||d.send||d.undo||d.again||'close' in d||'back' in d)) return;   /* mentre s'envia, el formulari no es toca */
   if('retry' in d) load();
