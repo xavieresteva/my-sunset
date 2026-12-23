@@ -7,18 +7,21 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0B2B3C">
 <title>Sunset Luxury Yacht</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap">
 <style>
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/dmsans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/dmsans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
-  --bg:#F1F4F5; --surface:#FFFFFF; --ink:#0B2B3C; --muted:#586A75; --line:#D9E0E4;
+  --bg:#F5F3EF; --surface:#FFFFFF; --ink:#0B2B3C; --muted:#5A6870; --line:#E3DED5;
   --hero:#0B2B3C; --hero2:#134158; --hero-ink:#F4EFE9; --hero-muted:#B7C6CE;
   --bronze:#8D6440; --bronze-soft:#F2EAE2; --sun:#C99A72;
   --btn:#0B2B3C; --btn-ink:#FFFFFF;
   --red:#A8261D; --red-bg:#FBE8E6; --amber:#7D5200; --amber-bg:#FFF1CF; --green:#1C6A43; --green-bg:#E2F2E8;
-  --display:"Lora",Georgia,serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --shadow:0 1px 2px rgba(11,43,60,.05),0 8px 24px -12px rgba(11,43,60,.18);
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif; --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 1px 1px rgba(11,43,60,.04),0 14px 34px -18px rgba(11,43,60,.22);
 }
 @media (prefers-color-scheme: dark){ :root{
   --bg:#06181F; --surface:#0E2A38; --ink:#E9EFF2; --muted:#9DB0BA; --line:#1F4253;
@@ -147,13 +150,111 @@ main.still>section{animation:none}
 .priv{border:1px dashed var(--bronze);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px;background:var(--bronze-soft)}
 .lang{display:flex;gap:6px}
 .lang .copy[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+
+/* ===== v3 (23/12/2026): redisseny. Capçalera amb posta de sol, accessos rapids, linia del viatge, navegacio amb icones. ===== */
+body{font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h2{font-size:27px;line-height:1.12;letter-spacing:0;font-weight:600}
+section>h2:first-child{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+section>h2:first-child::before{content:"";width:34px;height:2px;border-radius:2px;background:var(--sun)}
+section>h2:not(:first-child){font-size:22px;margin-top:10px}
+main.wrap{gap:38px;padding-block:0 28px}
+.wrap{max-width:640px}
+.card,.rows,details,.sum{border-radius:18px;border-color:var(--line)}
+.card{padding:18px}
+.what{font-size:16px}
+.btn{border-radius:12px;padding:12px 20px;letter-spacing:.01em;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:not(.ghost){box-shadow:0 8px 18px -10px rgba(11,43,60,.55)}
+.btn.ghost{border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.btn.ghost:hover{border-color:var(--bronze);color:var(--bronze)}
+.copy{border-radius:999px;padding:6px 13px;font-weight:500;border-color:color-mix(in srgb,var(--ink) 18%,transparent);transition:border-color .15s,color .15s}
+.copy:hover{border-color:var(--bronze);color:var(--bronze)}
+.pill{letter-spacing:.05em;text-transform:uppercase;font-size:10.5px;padding:4px 9px}
+.row{padding:14px 18px}
+details summary{padding:15px 18px}
+details .in{padding:0 18px 16px;font-size:14.5px}
+.sum .big{font-family:var(--body);font-size:28px;line-height:1;font-weight:500;letter-spacing:-.02em}
+.okbox{font-size:23px;border-radius:18px}
+.note{border-radius:12px}
+.priv{border-style:solid;border-color:color-mix(in srgb,var(--bronze) 35%,transparent);border-radius:18px}
+/* tasques: una vora de color diu la urgencia sense llegir */
+#s-viaje .card{position:relative;overflow:hidden;padding-left:22px}
+#s-viaje .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sun)}
+#s-viaje .card:has(.pill.red)::before{background:var(--red)}
+/* capçalera */
+.hero{--sea:66px;--sky:200px;background:linear-gradient(180deg,#1B4459,#0A2836 60%,#061923) bottom/100% var(--sea) no-repeat,linear-gradient(180deg,#071C28,#0F384E 50%,#3A5E72 84%,#B98A69) left 0 bottom var(--sea)/100% var(--sky) no-repeat,#071C28;isolation:isolate}
+.hero .scene{position:absolute;right:0;bottom:0;height:calc(var(--sea) + var(--sky));width:calc(var(--sea) + var(--sky));z-index:-1;pointer-events:none}
+.hero.photo .scene{display:none}
+.hero .wrap{padding-block:22px 114px;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.3em;color:rgba(244,239,233,.82);font-weight:600}
+.brand::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,154,114,.55),transparent)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sun);font-weight:500;margin-bottom:4px}
+.hero h1{font-size:clamp(46px,13vw,68px);line-height:.98;letter-spacing:-.01em;font-weight:500;text-shadow:0 2px 24px rgba(4,18,26,.45)}
+.facts{gap:7px 8px;font-size:13px}
+.facts span{border-color:rgba(244,239,233,.3);background:rgba(7,28,40,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 12px}
+.count{align-items:center;gap:14px;font-size:14px;color:rgba(244,239,233,.85);text-shadow:0 1px 12px rgba(4,18,26,.6)}
+.count strong{font-family:var(--body);font-size:58px;font-weight:400;letter-spacing:-.04em}
+.count span{max-width:13em;line-height:1.35}
+.wave{display:none}
+/* linia del viatge */
+.tl{list-style:none;margin:2px 0 0;padding:0;display:flex;position:relative}
+.tl li{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;position:relative;font-size:11.5px;line-height:1.25;color:rgba(244,239,233,.86);padding:0 3px}
+.tl li::before{content:"";position:absolute;top:15px;left:-50%;right:50%;height:1.5px;background:rgba(244,239,233,.28)}
+.tl li:first-child::before{display:none}
+.tl li.ok::before{background:var(--sun)}
+.tl .dot{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#0C2F42;border:1.5px solid rgba(244,239,233,.4);position:relative;z-index:1;color:rgba(244,239,233,.9)}
+.tl .dot svg{width:15px;height:15px}
+.tl li.ok .dot{background:var(--sun);border-color:var(--sun);color:#071C28}
+.tl li.nx .dot{border-color:var(--sun);box-shadow:0 0 0 4px rgba(201,154,114,.22);color:var(--sun)}
+.tl b{font-weight:500;text-wrap:balance}
+.tl small{font-size:11px;color:rgba(244,239,233,.62);font-variant-numeric:tabular-nums}
+/* accessos rapids */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;position:relative;z-index:2}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 12px 12px;box-shadow:var(--shadow);min-width:0;font:inherit;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--sun)}
+.tile svg{width:22px;height:22px;color:var(--bronze);margin-bottom:5px}
+.tile>span{display:contents}
+.tile b{font-weight:600;font-size:14px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile small{font-size:12px;color:var(--muted);line-height:1.3;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-variant-numeric:tabular-nums}
+.card .top>div{min-width:0}
+@media (max-width:260px){nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}nav button{padding:13px 2px}nav button svg{width:22px;height:22px}}
+@media (max-width:300px){.specs{grid-template-columns:1fr}.specs li{min-width:0;overflow-wrap:anywhere}.lang{flex-wrap:wrap;justify-content:center}.row,.sum .l2,.card .top{flex-wrap:wrap}.row .r{flex:0 1 auto;text-align:left}.what,.when,.row .l,.copy{overflow-wrap:anywhere}.btn{white-space:normal}}
+@media (max-width:359px){.tiles{grid-template-columns:repeat(2,1fr)}nav button{font-size:9.5px;letter-spacing:0}nav button svg{width:19px;height:19px}.tile{padding:12px 10px}}
+/* grups de desplegables: una sola targeta, sense forats */
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.acc details{border:0;border-radius:0;box-shadow:none;background:none;border-top:1px solid var(--line)}
+.acc details:first-child{border-top:0}
+.acc details[hidden]+details{border-top:1px solid var(--line)}
+/* fitxa del barco en dues columnes */
+.specs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.specs li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.3;display:flex;gap:8px;align-items:flex-start}
+.specs li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--sun);margin-top:6px}
+.specs li.w{grid-column:1/-1}
+/* navegacio inferior */
+nav{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+nav .wrap{max-width:560px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;font-size:10.5px;letter-spacing:.02em;position:relative}
+nav button svg{width:21px;height:21px;flex:none}
+nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+nav button.on{color:var(--ink);font-weight:600}
+nav button.on svg{color:var(--bronze)}
+nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;border-radius:0 0 2px 2px;background:var(--sun)}
+nav button.ix{flex:1;font-size:10.5px}
+#idx button{border-left:0;border-radius:9px;padding:8px 12px}
+#idx button.on{background:var(--bronze-soft);border-left-color:transparent}
+#idx,#idx.open{border-radius:16px}
+.lang .copy{padding:5px 10px;font-size:12px}
+.state{background:linear-gradient(180deg,#071C28,#123E55)}
+@media (min-width:720px){.hero{--sea:88px;--sky:240px}.hero .wrap{padding-block:44px 140px}.hero h1{font-size:76px}.tile{flex-direction:row;align-items:center;gap:12px;padding:14px}.tile svg{margin:0;flex:none}.tile>span{min-width:0;display:flex;flex-direction:column;gap:2px}.count strong{font-size:68px}.tl{max-width:520px}}
+@media (min-width:1080px){nav{display:none}body{padding-bottom:28px}#toast{bottom:24px}#idx{left:max(16px,calc(50% - 320px - 250px))}#idx.open{left:max(16px,calc(50% - 320px - 250px))}}
+@media (prefers-color-scheme: dark){.tile,.acc,.specs li{box-shadow:none}.btn:not(.ghost){box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.btn,.tile,.copy{transition:none}}
 </style>
 </head>
 <body>
 <div id="state" class="state"><div class="brand">Sunset Luxury Yacht</div><div class="ring" role="status" aria-label="Loading"></div></div>
 <div id="page" hidden>
   <div id="demo" class="demo" hidden></div>
-  <div class="hero" id="heroBox"><div class="wrap" id="hero"></div>
+  <div class="hero" id="heroBox"><svg class="scene" viewBox="600 0 600 600" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><radialGradient id="gl" cx="1040" cy="400" r="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD9A8" stop-opacity=".95"/><stop offset=".16" stop-color="#EDA772" stop-opacity=".55"/><stop offset=".45" stop-color="#C98F63" stop-opacity=".18"/><stop offset="1" stop-color="#C98F63" stop-opacity="0"/></radialGradient><clipPath id="hz"><rect width="1200" height="400"/></clipPath></defs><rect width="1200" height="400" fill="url(#gl)"/><circle cx="1040" cy="400" r="58" fill="#FFE3BC" clip-path="url(#hz)"/><g fill="#F2B98A"><rect x="982" y="404" width="116" height="2.2" rx="1.1" opacity=".9"/><rect x="996" y="413" width="88" height="2.2" rx="1.1" opacity=".7"/><rect x="972" y="424" width="136" height="2.4" rx="1.2" opacity=".5"/><rect x="1004" y="438" width="72" height="2.4" rx="1.2" opacity=".42"/><rect x="986" y="455" width="108" height="2.6" rx="1.3" opacity=".3"/><rect x="1012" y="476" width="56" height="2.8" rx="1.4" opacity=".22"/><rect x="994" y="502" width="92" height="3" rx="1.5" opacity=".14"/></g><g stroke="#8FB0C0" stroke-width="1" opacity=".18"><path d="M660 430h120M760 500h190M620 548h90"/></g><g fill="#061923"><path d="M852 400l15-40v40z"/><path d="M869 400v-33l11 33z" opacity=".85"/><path d="M846 401h38l-4 4h-30z"/></g></svg><div class="wrap" id="hero"></div>
     <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 20c150-18 300-18 450-4s300 16 450 2 200-14 300-8v24H0z"/></svg>
   </div>
   <main class="wrap" id="app"></main>
@@ -1104,6 +1205,8 @@ function load(){
     .catch(function(){clearTimeout(to);if(gen===ui.gen)state('net')});
 }
 
+var IC={pay:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/>',docs:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',prep:'<path d="M4 6.5l1.6 1.6L8.5 5M4 12.5l1.6 1.6 2.9-3.1M4 18.5l1.6 1.6 2.9-3.1M12 7h8M12 13h8M12 19h8"/>',base:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M4 14c0 4 3.5 7 8 7s8-3 8-7"/>',extra:'<path d="M12 3l2.5 5.6 6 .7-4.5 4.1 1.3 6L12 16.3 6.7 19.4l1.3-6L3.5 9.3l6-.7z"/>',help:'<path d="M20 11.5a8 8 0 01-11.8 7L4 20l1.4-4A8 8 0 1120 11.5z"/>',sail:'<path d="M12 3v14M12 4l7 12h-7M11 7l-5 9h5M4 19c2 1.6 4 1.6 5.3 0 1.4 1.6 4 1.6 5.4 0 1.3 1.6 3.3 1.6 5.3 0"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+function ico(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'}
 function pill(due){ if(!due) return ['amber',L.pending]; var d=left(due); return d<0?['red',L.overdue]:d<=7?['red',L.urgent]:['amber',L.pending]}
 function when(due){ if(!due) return L.noDate; var d=left(due); return d<0?L.was(f(due)):d===0?L.dueToday:L.before(f(due),d)}
 function boatName(b){var m=/«([^»]+)»/.exec(b||'');return m?m[1]:''}
@@ -1114,7 +1217,7 @@ function title(v){var n=boatName(v.barco), model=String(v.barco||'').replace(/\s
 function renderDone(){
   var v=D.viaje, a=date(v.inicio), b=date(v.fin);
   document.title=L.histTitle+' · Sunset Luxury Yacht';
-  $('#hero').innerHTML=sun()+'<div class="brand">Sunset Luxury Yacht</div><div><div class="eyebrow">'+esc(L.histSub)+'</div><h1>'+esc(L.histTitle)+'</h1></div><div class="facts"><span>'+esc(f(a))+' – '+esc(fy(b))+'</span></div>';
+  $('#hero').innerHTML='<div class="brand">Sunset Luxury Yacht</div><div><div class="eyebrow">'+esc(L.histSub)+'</div><h1>'+esc(L.histTitle)+'</h1></div><div class="facts"><span>'+esc(f(a))+' – '+esc(fy(b))+'</span></div>';
   $('#app').innerHTML='<section><div class="rows"><div class="row"><div class="l">'+esc(v.barco)+'<small>'+esc(v.base)+'</small></div><div class="r">'+esc(String(a?a.getFullYear():''))+'</div></div></div></section>'+
     '<section><h2>'+esc(L.again)+'</h2><p class="sub">'+esc(L.againTxt)+'</p><a class="btn" href="'+waUrl(L.similarMsg(v.barco,v.base))+'" rel="noopener">'+esc(L.similar)+'</a></section>';
   $('#nav').hidden=true; document.body.style.paddingBottom='24px';
@@ -1133,7 +1236,7 @@ function render(){
   var count = d>1 ? '<strong>'+d+'</strong><span>'+esc(L.dn)+(c.checkin?' · '+esc(L.checkin)+' '+esc(c.checkin):'')+'</span>'
             : d===1 ? '<strong>1</strong><span>'+esc(L.d1)+(c.checkin?' · '+esc(L.checkin)+' '+esc(c.checkin):'')+'</span>'
             : d===0 ? '<span>'+esc(L.d0)+(c.checkin?' · '+esc(L.checkin)+' '+esc(c.checkin):'')+'</span>' : '<span>'+esc(L.sailing)+'</span>';
-  $('#hero').innerHTML=sun()+'<div class="brand">Sunset Luxury Yacht</div>'+title(v)+'<div class="facts">'+facts.join('')+'</div><p class="count">'+count+'</p>';
+  $('#hero').innerHTML='<div class="brand">Sunset Luxury Yacht</div>'+title(v)+'<div class="facts">'+facts.join('')+'</div><p class="count">'+count+'</p>';
   var hb=$('#heroBox'), ph=https(D.foto); hb.classList.toggle('photo',!!ph); hb.style.backgroundImage=ph?'linear-gradient(180deg,rgba(11,43,60,.55),rgba(11,43,60,.88)),url("'+ph+'")':'';
 
   /* Tasques: només les que envia el servidor. */
@@ -1158,7 +1261,14 @@ function render(){
     (done.length?'<details><summary>'+esc(L.done)+' ('+done.length+')</summary><div class="in">'+done.map(function(x){return '<div>✓ '+esc(x)+'</div>'}).join('')+'</div></details>':'')+'</section>';
 
   var nDone=done.length, nAll=nDone+tasks.length;
-  if(nAll>1) $('#hero').insertAdjacentHTML('beforeend','<div class="steps"><span>'+esc(L.steps(nDone,nAll))+'</span><i><b style="width:'+Math.round(100*nDone/nAll)+'%"></b></i></div>');
+  /* v3: linia del viatge (pagaments, llista de tripulants, embarcament) amb les dades que ja dona el servidor. */
+  var tl=pagos.map(function(p){return {d:date(p.vence),ok:p.estado==='recibido',act:p.estado!=='recibido',ic:'pay',t:L.payN(p.n,pagos.length)}});
+  if(D.crew&&D.crew.estado){var ctk=(D.tareas||[]).filter(function(t){return t.clave==='crew'})[0];tl.push({d:ctk?date(ctk.vence):null,ok:D.crew.estado==='completa',act:D.crew.estado==='pendiente',ic:'prep',t:L.crew})}
+  /* Ordre: nomes per data coneguda; el que no te data va just abans de l'embarcament. "Seguent" = el primer pendent d'accio amb data. */
+  tl.sort(function(x,y){var k=function(z){return z.d?+z.d:z.ok?-1:8e15};return k(x)-k(y)});
+  tl.push({d:a,ok:false,act:false,ic:'sail',t:L.emb});
+  var tlN=false;
+  if(tl.length>1&&tl.length<7&&d>=0) $('#hero').insertAdjacentHTML('beforeend','<ol class="tl"'+(nAll>1?' aria-label="'+esc(L.steps(nDone,nAll))+'"':'')+'>'+tl.map(function(x){var nx=x.act&&!!x.d&&!tlN;if(nx)tlN=true;return '<li class="'+(x.ok?'ok':nx?'nx':'')+'"><span class="dot">'+ico(x.ok?'ok':x.ic)+'</span><b>'+esc(x.t)+'</b>'+(x.d&&!x.ok?'<small>'+esc(f(x.d,{day:'numeric',month:'short'}))+'</small>':'')+'</li>'}).join('')+'</ol>');
 
   /* Preparar */
   var cr=D.crew||{}, cu=https(cr.url);
@@ -1200,8 +1310,8 @@ function render(){
       :'<button class="btn ghost" data-vou>'+esc(L.vouOpen)+'</button>')+'</div>':'';
   var platT=cu&&(cr.incluye||[]).indexOf('traslado')>-1;
   var platE=cu&&(cr.incluye||[]).indexOf('extras')>-1;
-  var insC=INS.map(function(x){var lg=String(document.documentElement.lang||'en').slice(0,2),u=https(x.u[lg]||x.u.en||x.u._||'');return u?'<div class="card"><div class="what">'+esc(L['ins'+x.k])+'</div><div class="when">'+esc(L['ins'+x.k+'Txt'])+'</div><div class="when">'+esc(L.insOpt)+'</div><div class="acts"><a class="btn ghost" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(L.insView)+' · '+esc(x.n)+'</a></div></div>':''}).join('');
-  var sIns=insC?'<section id="s-seguro"><h2>'+esc(L.insH)+'</h2><p class="sub">'+esc(L.insSub)+'</p>'+insC+'<p class="sub">'+esc(L.insNote)+'</p></section>':'';
+  var insC=INS.map(function(x){var lg=String(document.documentElement.lang||'en').slice(0,2),u=https(x.u[lg]||x.u.en||x.u._||'');return u?'<div class="row"><div class="l">'+esc(L['ins'+x.k])+'<small>'+esc(L['ins'+x.k+'Txt'])+'</small></div><div class="r"><a class="copy" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(L.insView)+' · '+esc(x.n)+'">'+esc(x.n)+' ↗</a></div></div>':''}).join('');
+  var sIns=insC?'<section id="s-seguro"><h2>'+esc(L.insH)+'</h2><p class="sub">'+esc(L.insSub)+' · '+esc(L.insOpt)+'</p><div class="rows">'+insC+'</div><p class="sub">'+esc(L.insNote)+'</p></section>':'';
   var sPrep='<section id="s-preparar"><h2>'+esc(L.prep)+'</h2>'+vouBlock+crewBlock+docBlock+cvBlock+prefBlock+
     '<div class="card"'+(platT||FORMS?'':' hidden')+'><div class="what">'+esc(L.transfer)+'</div><div class="when">'+esc(platT?L.transferPlat:L.transferTxt)+'</div>'+(platT?'<a class="btn ghost" href="'+esc(cu)+'" target="_blank" rel="noopener noreferrer">'+esc(L.transferCta)+'</a>':formBox('transfer',L.transferCta))+'</div>'+
     '<div class="card"'+(cu||FORMS?'':' hidden')+'><div class="what">'+esc(L.changes)+'</div>'+(cu?'<div class="when">'+esc(L.chPaxLink)+'</div><a class="btn ghost" href="'+esc(cu)+'" target="_blank" rel="noopener noreferrer">'+esc(L.chPax)+'</a>':formBox('pax',L.chPax))+
@@ -1229,7 +1339,7 @@ function render(){
   var isDep=function(x){return /fianza|fiança|deposit|dipòsit|kaution|caution|cauzione|cauç|caução/i.test(x.texto||'')};
   var baseItems=(c.enBase||[]).filter(function(x){return !isDep(x)}), depItems=(c.enBase||[]).filter(isDep);
   var sumCard='<div class="sum"><div class="what">'+esc(L.left2pay)+'</div>'+
-    '<div class="l2"><span>'+esc(directe?L.toOwner:L.toSunset)+'</span><span class="big">'+(pend?eur(pend):esc(L.nothingPending))+'</span></div>'+
+    (pagos.length?'<div class="l2"><span>'+esc(directe?L.toOwner:L.toSunset)+'</span><span class="big">'+(pend?eur(pend):esc(L.nothingPending))+'</span></div>':'')+
     (baseItems.length?'<hr><div class="when">'+esc(L.atBaseSum)+'</div>'+baseItems.map(function(x){return '<div class="l2"><span>'+esc(x.texto)+'</span><span>'+esc(x.importe||'—')+'</span></div>'}).join(''):'')+
     (depItems.length?'<hr>'+depItems.map(function(x){return '<div class="l2"><span>'+esc(L.depositLine)+'</span><span>'+esc(x.importe||'—')+'</span></div>'}).join(''):'')+'</div>';
   var sPay='<section id="s-pagos"><h2>'+esc(L.pays)+'</h2>'+sumCard+(total?'<p class="sub">'+esc(L.total)+': '+eur(total)+'</p>':'')+(rowsPay?'<div class="rows">'+rowsPay+'</div>':'')+payHow+
@@ -1249,21 +1359,21 @@ function render(){
   var docsOk=(c.docs||[]).filter(function(x){return https(x.url)});
   var baseDocs=docsOk.filter(isBaseDoc).map(docRow).join('');
   var docs=docsOk.filter(function(x){return !isBaseDoc(x)}).map(docRow).join('');
-  var barco=(c.barco||[]).slice(0,6).map(function(x){return '<div class="row"><div class="l">'+esc(x.texto)+'</div></div>'}).join('');
+  var barco=(c.barco||[]).slice(0,6).map(function(x){return '<li'+(String(x.texto||'').length>34?' class="w"':'')+'>'+esc(x.texto)+'</li>'}).join('');
   var ofrecidos=(c.ofrecidos||[]).map(function(x,i){return '<div class="row"><div class="l">'+esc(x.texto)+'<small>'+esc(x.precio||L.consult)+(x.plazo?' · '+esc(x.plazo):'')+'</small></div><div class="r">'+(platE?'<a class="copy" href="'+esc(cu)+'" target="_blank" rel="noopener noreferrer">'+esc(L.ask)+'</a>':FORMS?'<button class="copy" data-open="extra" data-pick="'+i+'">'+esc(L.ask)+'</button>':'')+'</div></div>'}).join('');
   var sBase='<section id="s-base"><h2>'+esc(L.base)+'</h2><div class="rows">'+baseRows+baseDocs+'</div>'+
     (trip?'<h2>'+esc(L.crewTitle)+'</h2><div class="rows">'+trip+'</div>':(v.patron==='si'?'<div class="card"><div class="top"><span class="pill grey">'+esc(L.pending)+'</span><div><div class="what">'+esc(L.skTbd)+'</div><div class="when">'+esc(L.skTbdTxt)+'</div></div></div></div>':'')+(v.azafata==='si'?'<div class="card"><div class="top"><span class="pill grey">'+esc(L.pending)+'</span><div><div class="what">'+esc(L.hoTbd)+'</div><div class="when">'+esc(L.hoTbdTxt)+'</div></div></div></div>':''))+
-    (barco?'<h2>'+esc(L.boat)+'</h2><div class="rows">'+barco+'</div>'+(https(c.barcoFicha)?'<a class="btn ghost" href="'+esc(c.barcoFicha)+'" target="_blank" rel="noopener noreferrer">'+esc(L.boatSheet)+'</a>':''):'')+
+    (barco?'<h2>'+esc(L.boat)+'</h2><ul class="specs">'+barco+'</ul>'+(https(c.barcoFicha)?'<a class="btn ghost" href="'+esc(c.barcoFicha)+'" target="_blank" rel="noopener noreferrer">'+esc(L.boatSheet)+'</a>':''):'')+
     (c.itinerario&&https(c.itinerario.url)?'<h2>'+esc(L.itin)+'</h2><div class="rows"><div class="row"><div class="l">'+esc(c.itinerario.titulo||L.itin)+'<small>'+esc(L.itinNote)+'</small></div><div class="r"><a class="copy" href="'+esc(c.itinerario.url)+'" target="_blank" rel="noopener noreferrer">'+esc(L.open)+'</a></div></div></div>':'')+
     '<h2>'+esc(L.whatif)+'</h2>'+
-    '<details><summary>'+esc(L.early)+'</summary><div class="in">'+esc(L.earlyA)+'</div></details><details><summary>'+esc(L.swap)+'</summary><div class="in">'+esc(L.swapA)+'</div></details><details><summary>'+esc(L.incident)+'</summary><div class="in">'+esc(L.incidentA)+'</div></details>'+
-    '<details><summary>'+esc(L.late)+'</summary><div class="in">'+esc(L.lateA)+'</div></details><details><summary>'+esc(L.bring)+'</summary><div class="in">'+esc(L.bringA)+'</div></details>'+
+    '<div class="acc"><details><summary>'+esc(L.early)+'</summary><div class="in">'+esc(L.earlyA)+'</div></details><details><summary>'+esc(L.swap)+'</summary><div class="in">'+esc(L.swapA)+'</div></details><details><summary>'+esc(L.incident)+'</summary><div class="in">'+esc(L.incidentA)+'</div></details>'+
+    '<details><summary>'+esc(L.late)+'</summary><div class="in">'+esc(L.lateA)+'</div></details><details><summary>'+esc(L.bring)+'</summary><div class="in">'+esc(L.bringA)+'</div></details></div>'+
     (extras?'<h2>'+esc(L.extras)+'</h2><div class="rows">'+extras+'</div>':'')+
     (ofrecidos?'<h2 id="s-extras">'+esc(L.offered)+'</h2><div class="rows">'+ofrecidos+'</div>'+((ui.form&&ui.form.k==='extra')||ui.sent.extra?'<div class="card">'+formBox('extra',L.chExtra)+'</div>':''):'')+
     '</section>';
   var sDocs=docs?'<section id="s-docs"><h2>'+esc(L.docs)+'</h2><div class="rows">'+docs+'</div>'+(directe?'':'<details><summary>'+esc(L.whyOwner)+'</summary><div class="in">'+esc(L.whyOwnerA)+'</div></details>')+'</section>':'';
 
-  var fq=faqItems(directe), sFaq='<section id="s-faq"><h2>'+esc(L.faqT)+'</h2><input class="faqq" id="faq-q" type="search" maxlength="60" autocomplete="off" placeholder="'+esc(L.faqPh)+'" aria-label="'+esc(L.faqT)+'" value="'+esc(ui.faq||'')+'"><div id="faq-l">'+
+  var fq=faqItems(directe), sFaq='<section id="s-faq"><h2>'+esc(L.faqT)+'</h2><input class="faqq" id="faq-q" type="search" maxlength="60" autocomplete="off" placeholder="'+esc(L.faqPh)+'" aria-label="'+esc(L.faqT)+'" value="'+esc(ui.faq||'')+'"><div id="faq-l" class="acc">'+
     fq.map(function(q){return '<details'+(faqMatch(ui.faq||'',q)?'':' hidden')+'><summary>'+esc(q[0])+'</summary><div class="in">'+esc(q[1])+'</div></details>'}).join('')+'</div><div class="note" id="faq-0"'+(fq.some(function(q){return faqMatch(ui.faq||'',q)})?' hidden':'')+'>'+esc(L.faqNone)+'</div></section>';
   var sPriv='<details id="s-priv"><summary>'+esc(L.privT)+'</summary><div class="in"><ul class="privl">'+(L.priv||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div></details>';
   var sHelp='<section id="s-ayuda"><h2>'+esc(L.help)+'</h2><div class="rows"><div class="row"><div class="l">'+esc(L.helpL)+'<small>'+esc(L.helpS)+'</small></div><div class="r"><a class="copy mono" href="'+waUrl()+'" rel="noopener">'+WA_SHOW+'</a></div></div>'+
@@ -1284,9 +1394,18 @@ function render(){
     formBox('invoice',D.factura==='recibida'?L.invChange:L.invCta,'',D.factura!=='recibida')+'</div>'+
     (D.facturaLista?'<div class="card" id="c-fac"><div class="what">'+esc(L.invReadyT)+'</div><div class="when">'+esc(D.facturaLista==='pedida'&&!ui.form?L.invAsked:L.invReadyTxt)+'</div>'+(D.facturaLista==='pedida'&&!ui.sent.invoiceSend&&!(ui.form&&ui.form.k==='invoiceSend')?'':formBox('invoiceSend',L.invReadyCta,'',true))+'</div>':'')+'</section>';
   var sFri=typeof D.amigo==='string'&&/^[A-Z0-9][A-Z0-9-]{3,23}$/.test(D.amigo)?'<section id="s-amigo"><h2>'+esc(L.friT)+'</h2><div class="card">'+L.friTxt.map(function(x){return '<div class="when">'+esc(x)+'</div>'}).join('')+'<div class="rows"><div class="row"><div class="l"><small>'+esc(L.friCode)+'</small><span class="code" id="fri-code">'+esc(D.amigo)+'</span></div><div class="r"><button class="copy" data-copy="fri-code">'+esc(L.copy||'Copy')+'</button></div></div></div></div></section>':'';
-  $('#app').innerHTML=sTasks+sDocs+sPrep+sPay+sIns+sBase+sDatos+comBlock()+sGrupo+sFri+sFaq+sHelp;
+  /* v3: accessos rapids amb la dada clau de cada apartat. Nomes surten els apartats que existeixen. */
+  var tile=function(go,k,t,sub){return '<button class="tile" data-go="'+go+'">'+ico(k)+'<span><b>'+esc(t)+'</b><small>'+esc(sub||'')+'</small></span></button>'};
+    var tiles='<div class="tiles">'+tile('s-pagos','pay',L.pays,(next?eur(next.importe)+(date(next.vence)?' · '+f(date(next.vence),{day:'numeric',month:'short'}):''):(pagos.length&&pagos.every(function(q){return q.estado==='recibido'})?L.nothingPending:'')))+
+    (docs?tile('s-docs','docs',L.docs,(docsOk.filter(function(x){return !isBaseDoc(x)})[0]||{}).titulo):'')+
+    tile('s-preparar','prep',L.nav[1],L.crew+' · '+String(cst[1]).toLowerCase())+
+    tile('s-base','base',L.nav[3],v.base)+
+    (ofrecidos?tile('s-extras','extra',L.extras,(c.ofrecidos[0]||{}).texto):'')+
+    tile('s-ayuda','help',L.help,'WhatsApp')+'</div>';
+  $('#app').innerHTML=tiles+sTasks+sDocs+sPrep+sPay+sIns+sBase+sDatos+comBlock()+sGrupo+sFri+sFaq+sHelp;
   var ids=['s-viaje','s-preparar','s-pagos','s-base','s-ayuda'];
-  $('#nav .wrap').innerHTML=L.nav.map(function(n,i){return '<button data-go="'+ids[i]+'">'+esc(n)+'</button>'}).join('')+'<button class="ix" data-idx aria-label="'+esc(IDXL[document.documentElement.lang]||IDXL.en)+'" aria-controls="idx" aria-expanded="false">☰</button>';
+  var nic=['sail','prep','pay','base','help'], ixl=IDXL[document.documentElement.lang]||IDXL.en;
+  $('#nav .wrap').innerHTML=L.nav.map(function(n,i){return '<button data-go="'+ids[i]+'">'+ico(nic[i])+'<span>'+esc(n)+'</span></button>'}).join('')+'<button class="ix" data-idx aria-label="'+esc(ixl)+'" aria-controls="idx" aria-expanded="false">'+ico('menu')+'<span>'+esc(ixl)+'</span></button>';
   buildIdx();
 }
 var IDXL={es:'Índice',ca:'Índex',en:'Index',fr:'Sommaire',de:'Inhalt',it:'Indice',pt:'Índice'};
@@ -1309,6 +1428,10 @@ function idxSpy(){
   var bs=[].slice.call(document.querySelectorAll('#idx button')),cur=null;
   bs.forEach(function(b){var el=document.getElementById(b.dataset.go); if(el&&el.getBoundingClientRect().top<=120) cur=b});
   bs.forEach(function(b){var on=b===cur;b.classList.toggle('on',on); if(on) b.setAttribute('aria-current','location'); else b.removeAttribute('aria-current')});
+  var nb=[].slice.call(document.querySelectorAll('#nav button[data-go]')),nc=nb[0]||null;
+  nb.forEach(function(b){var el=document.getElementById(b.dataset.go); if(el&&el.getBoundingClientRect().top<=140) nc=b});
+  if(nb.length&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) nc=nb[nb.length-1];
+  nb.forEach(function(b){b.classList.toggle('on',b===nc)});
 }
 window.addEventListener('scroll',function(){idxSpy()},{passive:true});
 window.addEventListener('resize',function(){idxSpy()},{passive:true});
