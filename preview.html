@@ -216,6 +216,7 @@ details .in{padding:0 18px 16px;font-size:14.5px}
 .tile b{font-weight:600;font-size:14px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tile small{font-size:12px;color:var(--muted);line-height:1.3;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-variant-numeric:tabular-nums}
 .card .top>div{min-width:0}
+@media (max-width:260px){nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}nav button{padding:13px 2px}nav button svg{width:22px;height:22px}}
 @media (max-width:300px){.specs{grid-template-columns:1fr}.specs li{min-width:0;overflow-wrap:anywhere}.lang{flex-wrap:wrap;justify-content:center}.row,.sum .l2,.card .top{flex-wrap:wrap}.row .r{flex:0 1 auto;text-align:left}.what,.when,.row .l,.copy{overflow-wrap:anywhere}.btn{white-space:normal}}
 @media (max-width:359px){.tiles{grid-template-columns:repeat(2,1fr)}nav button{font-size:9.5px;letter-spacing:0}nav button svg{width:19px;height:19px}.tile{padding:12px 10px}}
 /* grups de desplegables: una sola targeta, sense forats */
@@ -1395,7 +1396,7 @@ function render(){
   var sFri=typeof D.amigo==='string'&&/^[A-Z0-9][A-Z0-9-]{3,23}$/.test(D.amigo)?'<section id="s-amigo"><h2>'+esc(L.friT)+'</h2><div class="card">'+L.friTxt.map(function(x){return '<div class="when">'+esc(x)+'</div>'}).join('')+'<div class="rows"><div class="row"><div class="l"><small>'+esc(L.friCode)+'</small><span class="code" id="fri-code">'+esc(D.amigo)+'</span></div><div class="r"><button class="copy" data-copy="fri-code">'+esc(L.copy||'Copy')+'</button></div></div></div></div></section>':'';
   /* v3: accessos rapids amb la dada clau de cada apartat. Nomes surten els apartats que existeixen. */
   var tile=function(go,k,t,sub){return '<button class="tile" data-go="'+go+'">'+ico(k)+'<span><b>'+esc(t)+'</b><small>'+esc(sub||'')+'</small></span></button>'};
-    var tiles='<div class="tiles">'+tile('s-pagos','pay',L.pays,(next?eur(next.importe)+(date(next.vence)?' · '+f(date(next.vence),{day:'numeric',month:'short'}):''):L.nothingPending))+
+    var tiles='<div class="tiles">'+tile('s-pagos','pay',L.pays,(next?eur(next.importe)+(date(next.vence)?' · '+f(date(next.vence),{day:'numeric',month:'short'}):''):(pagos.length&&pagos.every(function(q){return q.estado==='recibido'})?L.nothingPending:'')))+
     (docs?tile('s-docs','docs',L.docs,(docsOk.filter(function(x){return !isBaseDoc(x)})[0]||{}).titulo):'')+
     tile('s-preparar','prep',L.nav[1],L.crew+' · '+String(cst[1]).toLowerCase())+
     tile('s-base','base',L.nav[3],v.base)+
