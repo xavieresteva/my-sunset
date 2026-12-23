@@ -7,10 +7,13 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0B2B3C">
 <title>Sunset Luxury Yacht</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <style>
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/dmsans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/dmsans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   --bg:#F5F3EF; --surface:#FFFFFF; --ink:#0B2B3C; --muted:#5A6870; --line:#E3DED5;
   --hero:#0B2B3C; --hero2:#134158; --hero-ink:#F4EFE9; --hero-muted:#B7C6CE;
@@ -197,7 +200,7 @@ details .in{padding:0 18px 16px;font-size:14.5px}
 .tl li{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;position:relative;font-size:11.5px;line-height:1.25;color:rgba(244,239,233,.86);padding:0 3px}
 .tl li::before{content:"";position:absolute;top:15px;left:-50%;right:50%;height:1.5px;background:rgba(244,239,233,.28)}
 .tl li:first-child::before{display:none}
-.tl li.ok::before,.tl li.ok+li::before{background:var(--sun)}
+.tl li.ok::before{background:var(--sun)}
 .tl .dot{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#0C2F42;border:1.5px solid rgba(244,239,233,.4);position:relative;z-index:1;color:rgba(244,239,233,.9)}
 .tl .dot svg{width:15px;height:15px}
 .tl li.ok .dot{background:var(--sun);border-color:var(--sun);color:#071C28}
@@ -212,6 +215,8 @@ details .in{padding:0 18px 16px;font-size:14.5px}
 .tile>span{display:contents}
 .tile b{font-weight:600;font-size:14px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tile small{font-size:12px;color:var(--muted);line-height:1.3;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-variant-numeric:tabular-nums}
+.card .top>div{min-width:0}
+@media (max-width:300px){.specs{grid-template-columns:1fr}.specs li{min-width:0;overflow-wrap:anywhere}.lang{flex-wrap:wrap;justify-content:center}.row,.sum .l2,.card .top{flex-wrap:wrap}.row .r{flex:0 1 auto;text-align:left}.what,.when,.row .l,.copy{overflow-wrap:anywhere}.btn{white-space:normal}}
 @media (max-width:359px){.tiles{grid-template-columns:repeat(2,1fr)}nav button{font-size:9.5px;letter-spacing:0}nav button svg{width:19px;height:19px}.tile{padding:12px 10px}}
 /* grups de desplegables: una sola targeta, sense forats */
 .acc{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
@@ -1256,12 +1261,13 @@ function render(){
 
   var nDone=done.length, nAll=nDone+tasks.length;
   /* v3: linia del viatge (pagaments, llista de tripulants, embarcament) amb les dades que ja dona el servidor. */
-  var tl=pagos.map(function(p){return {d:date(p.vence),ok:p.estado==='recibido',ic:'pay',t:L.payN(p.n,pagos.length)}});
-  if(D.crew&&D.crew.estado){var ctk=(D.tareas||[]).filter(function(t){return t.clave==='crew'})[0];tl.push({d:ctk?date(ctk.vence):null,ok:D.crew.estado==='completa',ic:'prep',t:L.crew})}
-  tl.sort(function(x,y){return (x.ok===y.ok?0:x.ok?-1:1)||((x.d?+x.d:9e15)-(y.d?+y.d:9e15))});
-  tl.push({d:a,ok:false,ic:'sail',t:L.emb});
+  var tl=pagos.map(function(p){return {d:date(p.vence),ok:p.estado==='recibido',act:p.estado!=='recibido',ic:'pay',t:L.payN(p.n,pagos.length)}});
+  if(D.crew&&D.crew.estado){var ctk=(D.tareas||[]).filter(function(t){return t.clave==='crew'})[0];tl.push({d:ctk?date(ctk.vence):null,ok:D.crew.estado==='completa',act:D.crew.estado==='pendiente',ic:'prep',t:L.crew})}
+  /* Ordre: nomes per data coneguda; el que no te data va just abans de l'embarcament. "Seguent" = el primer pendent d'accio amb data. */
+  tl.sort(function(x,y){var k=function(z){return z.d?+z.d:z.ok?-1:8e15};return k(x)-k(y)});
+  tl.push({d:a,ok:false,act:false,ic:'sail',t:L.emb});
   var tlN=false;
-  if(tl.length>1&&tl.length<7&&d>=0) $('#hero').insertAdjacentHTML('beforeend','<ol class="tl"'+(nAll>1?' aria-label="'+esc(L.steps(nDone,nAll))+'"':'')+'>'+tl.map(function(x){var nx=!x.ok&&!tlN;if(nx)tlN=true;return '<li class="'+(x.ok?'ok':nx?'nx':'')+'"><span class="dot">'+ico(x.ok?'ok':x.ic)+'</span><b>'+esc(x.t)+'</b>'+(x.d&&!x.ok?'<small>'+esc(f(x.d,{day:'numeric',month:'short'}))+'</small>':'')+'</li>'}).join('')+'</ol>');
+  if(tl.length>1&&tl.length<7&&d>=0) $('#hero').insertAdjacentHTML('beforeend','<ol class="tl"'+(nAll>1?' aria-label="'+esc(L.steps(nDone,nAll))+'"':'')+'>'+tl.map(function(x){var nx=x.act&&!!x.d&&!tlN;if(nx)tlN=true;return '<li class="'+(x.ok?'ok':nx?'nx':'')+'"><span class="dot">'+ico(x.ok?'ok':x.ic)+'</span><b>'+esc(x.t)+'</b>'+(x.d&&!x.ok?'<small>'+esc(f(x.d,{day:'numeric',month:'short'}))+'</small>':'')+'</li>'}).join('')+'</ol>');
 
   /* Preparar */
   var cr=D.crew||{}, cu=https(cr.url);
@@ -1389,7 +1395,7 @@ function render(){
   var sFri=typeof D.amigo==='string'&&/^[A-Z0-9][A-Z0-9-]{3,23}$/.test(D.amigo)?'<section id="s-amigo"><h2>'+esc(L.friT)+'</h2><div class="card">'+L.friTxt.map(function(x){return '<div class="when">'+esc(x)+'</div>'}).join('')+'<div class="rows"><div class="row"><div class="l"><small>'+esc(L.friCode)+'</small><span class="code" id="fri-code">'+esc(D.amigo)+'</span></div><div class="r"><button class="copy" data-copy="fri-code">'+esc(L.copy||'Copy')+'</button></div></div></div></div></section>':'';
   /* v3: accessos rapids amb la dada clau de cada apartat. Nomes surten els apartats que existeixen. */
   var tile=function(go,k,t,sub){return '<button class="tile" data-go="'+go+'">'+ico(k)+'<span><b>'+esc(t)+'</b><small>'+esc(sub||'')+'</small></span></button>'};
-    var tiles='<div class="tiles">'+tile('s-pagos','pay',L.pays,directe?'':(pend?eur(pend):L.nothingPending))+
+    var tiles='<div class="tiles">'+tile('s-pagos','pay',L.pays,(next?eur(next.importe)+(date(next.vence)?' · '+f(date(next.vence),{day:'numeric',month:'short'}):''):L.nothingPending))+
     (docs?tile('s-docs','docs',L.docs,(docsOk.filter(function(x){return !isBaseDoc(x)})[0]||{}).titulo):'')+
     tile('s-preparar','prep',L.nav[1],L.crew+' · '+String(cst[1]).toLowerCase())+
     tile('s-base','base',L.nav[3],v.base)+
@@ -1398,7 +1404,7 @@ function render(){
   $('#app').innerHTML=tiles+sTasks+sDocs+sPrep+sPay+sIns+sBase+sDatos+comBlock()+sGrupo+sFri+sFaq+sHelp;
   var ids=['s-viaje','s-preparar','s-pagos','s-base','s-ayuda'];
   var nic=['sail','prep','pay','base','help'], ixl=IDXL[document.documentElement.lang]||IDXL.en;
-  $('#nav .wrap').innerHTML=L.nav.map(function(n,i){return '<button data-go="'+ids[i]+'">'+ico(nic[i])+'<span>'+esc(n)+'</span></button>'}).join('')+'<button class="ix" data-idx aria-controls="idx" aria-expanded="false">'+ico('menu')+'<span>'+esc(ixl)+'</span></button>';
+  $('#nav .wrap').innerHTML=L.nav.map(function(n,i){return '<button data-go="'+ids[i]+'">'+ico(nic[i])+'<span>'+esc(n)+'</span></button>'}).join('')+'<button class="ix" data-idx aria-label="'+esc(ixl)+'" aria-controls="idx" aria-expanded="false">'+ico('menu')+'<span>'+esc(ixl)+'</span></button>';
   buildIdx();
 }
 var IDXL={es:'Índice',ca:'Índex',en:'Index',fr:'Sommaire',de:'Inhalt',it:'Indice',pt:'Índice'};
