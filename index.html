@@ -1409,7 +1409,7 @@ function render(){
     tile('s-ayuda','help',L.help,'WhatsApp')+'</div>';
   var sFoto=ph?'<figure class="boatpic" hidden><img alt="'+esc(c.barcoNombre||v.barco||'')+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(ph)+'"></figure>':'';
   $('#app').innerHTML=sFoto+tiles+sTasks+sDocs+sPrep+sPay+sIns+sBase+sDatos+comBlock()+sGrupo+sFri+sFaq+sHelp;
-  (function(){var fg=document.querySelector('.boatpic');if(!fg)return;var im=fg.querySelector('img');var ok=function(){if(im.naturalWidth>=1200&&im.naturalHeight>=600)fg.hidden=false;else fg.remove()};if(im.complete)ok();else{im.onload=ok;im.onerror=function(){fg.remove()}}})();
+  (function(){var fg=document.querySelector('.boatpic');if(!fg)return;var im=fg.querySelector('img');var ok=function(){if(im.naturalWidth>=760&&im.naturalHeight>=400)fg.hidden=false;else fg.remove()};if(im.complete)ok();else{im.onload=ok;im.onerror=function(){fg.remove()}}})();
   var ids=['s-viaje','s-preparar','s-pagos','s-base','s-ayuda'];
   var nic=['sail','prep','pay','base','help'], ixl=IDXL[document.documentElement.lang]||IDXL.en;
   $('#nav .wrap').innerHTML=L.nav.map(function(n,i){return '<button data-go="'+ids[i]+'">'+ico(nic[i])+'<span>'+esc(n)+'</span></button>'}).join('')+'<button class="ix" data-idx aria-label="'+esc(ixl)+'" aria-controls="idx" aria-expanded="false">'+ico('menu')+'<span>'+esc(ixl)+'</span></button>';
