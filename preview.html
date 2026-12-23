@@ -1352,7 +1352,7 @@ function render(){
   var isDep=function(x){return /fianza|fiança|deposit|dipòsit|kaution|caution|cauzione|cauç|caução/i.test(x.texto||'')};
   var baseItems=(c.enBase||[]).filter(function(x){return !isDep(x)}), depItems=(c.enBase||[]).filter(isDep);
   var sumCard='<div class="sum"><div class="what">'+esc(L.left2pay)+'</div>'+
-    (pagos.length?'<div class="l2"><span>'+esc(directe?L.toOwner:L.toSunset)+'</span><span class="big">'+(pend?eur(pend):esc(L.nothingPending))+'</span></div>':'')+
+    (pagos.length&&(pend||pagos.every(function(q){return q.estado==='recibido'}))?'<div class="l2"><span>'+esc(directe?L.toOwner:L.toSunset)+'</span><span class="big">'+(pend?eur(pend):esc(L.nothingPending))+'</span></div>':'')+
     (baseItems.length?'<hr><div class="when">'+esc(L.atBaseSum)+'</div>'+baseItems.map(function(x){return '<div class="l2"><span>'+esc(x.texto)+'</span><span>'+esc(x.importe||'—')+'</span></div>'}).join(''):'')+
     (depItems.length?'<hr>'+depItems.map(function(x){return '<div class="l2"><span>'+esc(L.depositLine)+'</span><span>'+esc(x.importe||'—')+'</span></div>'}).join(''):'')+'</div>';
   var sPay='<section id="s-pagos"><h2>'+esc(L.pays)+'</h2>'+sumCard+(total?'<p class="sub">'+esc(L.total)+': '+eur(total)+'</p>':'')+(rowsPay?'<div class="rows">'+rowsPay+'</div>':'')+payHow+
