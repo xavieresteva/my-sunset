@@ -93,6 +93,12 @@ footer .low{max-width:none;margin-inline:calc(-1*max(5vw,20px));padding-inline:m
 footer::after{background:linear-gradient(90deg,rgba(6,35,52,.94),rgba(6,35,52,.72) 60%,rgba(6,35,52,.45))}
 @media(max-width:800px){.life{grid-template-columns:1fr}.life img{height:auto;aspect-ratio:3/2}footer::after{background:rgba(6,35,52,.8)}}
 @media(max-width:800px){.days li{row-gap:0;padding:11px 0}.days b{font-size:13.5px;opacity:.75}}
+
+.sw{font:inherit;font-size:14px;color:#fff;appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.6);border-radius:99px;min-height:40px;padding:0 34px 0 14px;cursor:pointer;background:rgba(6,35,52,.4) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 13px center}
+.sw option{color:#12303f;background:#fff}
+.bar .links{margin-left:auto}.bar .sw{margin-left:0}.bar .btn{margin-left:0}
+@media(max-width:900px){.bar{gap:10px}.bar .sw{margin-left:auto}.bar img{width:100px}.bar .btn.sm{padding:0 14px;font-size:14px}}
+.sw{flex:none}@media(max-width:600px){.bar .btn{display:none}.bar.on .btn{display:inline-flex}.bar.on img{display:none}.bar.on .sw{margin-left:0}.bar.on .btn{margin-left:auto}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="bar" id="bar" aria-label="Page"><img src="agencies-img/logo.png" alt="Sunset Luxury Yacht" width="132" height="42"><div class="links"><a href="#earn">Commission</a><a href="#quote">Your quote</a><a href="#yachts">Yachts</a><a href="#faq">Questions</a><a href="#routes">Destinations</a></div><a class="btn sun sm" href="mailto:info@sunsetluxuryyacht.com?subject=Yacht%20charter%20request%20from%20a%20travel%20agency&amp;body=Dates%3A%0D%0AArea%3A%0D%0AGuests%3A%0D%0ABudget%3A%0D%0AWith%20crew%20%28yes/no%29%3A%0D%0AAgency%3A">Email your brief</a></nav>
@@ -122,10 +128,10 @@ footer::after{background:linear-gradient(90deg,rgba(6,35,52,.94),rgba(6,35,52,.7
 <div class="low"><p>Sunset Luxury Yacht, yacht charter brokers. Carrer de Saragossa 42, 2º 1ª, 08006 Barcelona, Spain.</p><p>This page uses no cookies, forms or analytics. <a href="agencies-legal.html#en">Legal notice and privacy</a></p></div></footer>
 <script>document.documentElement.classList.add('js');
 const bar=document.getElementById('bar');const onS=()=>bar.classList.toggle('on',scrollY>innerHeight*.55);addEventListener('scroll',onS,{passive:true});onS();
-const eur=n=>'€'+Math.round(n).toLocaleString('en-GB');
+let LOC='en-GB';const eur=n=>new Intl.NumberFormat(LOC,{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'}).format(n).replace('EUR','€');
 const base=document.getElementById('base'),bo=document.getElementById('base-o'),eo=document.getElementById('earn-o');
 const calc=()=>{const v=+base.value;bo.textContent=eur(v);eo.textContent=eur(v*.075);base.style.setProperty('--p',((v-base.min)/(base.max-base.min)*100)+'%')};
-base.addEventListener('input',calc);document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{base.value=b.dataset.v;calc()}));calc();
+window.setLoc=l=>{LOC=l;calc()};base.addEventListener('input',calc);document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{base.value=b.dataset.v;calc()}));calc();
 const tabs=(sel,attr)=>document.querySelectorAll(sel+' button').forEach(b=>b.addEventListener('click',()=>{b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.dataset[attr]).hidden=!on})}));
 tabs('.tabs','b');tabs('.pick','r');
 document.querySelectorAll('.route').forEach(r=>{const m=r.querySelector('.map');r.querySelectorAll('.days li').forEach(li=>{li.addEventListener('mouseenter',()=>{m.classList.add('on');m.querySelectorAll('.ln').forEach(x=>x.classList.toggle('hit',x.dataset.d===li.dataset.d))});li.addEventListener('mouseleave',()=>m.classList.remove('on'))})});
