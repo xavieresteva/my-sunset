@@ -181,10 +181,10 @@ details .in{padding:0 18px 16px;font-size:14.5px}
 #s-viaje .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sun)}
 #s-viaje .card:has(.pill.red)::before{background:var(--red)}
 /* capçalera */
-.hero{--sea:100px;--sky:200px;background:linear-gradient(180deg,#1B4459,#0A2836 60%,#061923) bottom/100% var(--sea) no-repeat,linear-gradient(180deg,#071C28,#0F384E 50%,#3A5E72 84%,#B98A69) left 0 bottom var(--sea)/100% var(--sky) no-repeat,#071C28;isolation:isolate}
+.hero{--sea:66px;--sky:200px;background:linear-gradient(180deg,#1B4459,#0A2836 60%,#061923) bottom/100% var(--sea) no-repeat,linear-gradient(180deg,#071C28,#0F384E 50%,#3A5E72 84%,#B98A69) left 0 bottom var(--sea)/100% var(--sky) no-repeat,#071C28;isolation:isolate}
 .hero .scene{position:absolute;right:0;bottom:0;height:calc(var(--sea) + var(--sky));width:calc(var(--sea) + var(--sky));z-index:-1;pointer-events:none}
 .hero.photo .scene{display:none}
-.hero .wrap{padding-block:22px 150px;gap:18px}
+.hero .wrap{padding-block:22px 114px;gap:18px}
 .brand{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.3em;color:rgba(244,239,233,.82);font-weight:600}
 .brand::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,154,114,.55),transparent)}
 .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sun);font-weight:500;margin-bottom:4px}
@@ -208,7 +208,7 @@ details .in{padding:0 18px 16px;font-size:14.5px}
 .tl b{font-weight:500;text-wrap:balance}
 .tl small{font-size:11px;color:rgba(244,239,233,.62);font-variant-numeric:tabular-nums}
 /* accessos rapids */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-50px;position:relative;z-index:2}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;position:relative;z-index:2}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 12px 12px;box-shadow:var(--shadow);min-width:0;font:inherit;transition:transform .15s,border-color .15s}
 .tile:hover{transform:translateY(-2px);border-color:var(--sun)}
 .tile svg{width:22px;height:22px;color:var(--bronze);margin-bottom:5px}
@@ -244,7 +244,7 @@ nav button.ix{flex:1;font-size:10.5px}
 #idx,#idx.open{border-radius:16px}
 .lang .copy{padding:5px 10px;font-size:12px}
 .state{background:linear-gradient(180deg,#071C28,#123E55)}
-@media (min-width:720px){.hero{--sea:120px;--sky:240px}.hero .wrap{padding-block:44px 176px}.hero h1{font-size:76px}.tile{flex-direction:row;align-items:center;gap:12px;padding:14px}.tile svg{margin:0;flex:none}.tile>span{min-width:0;display:flex;flex-direction:column;gap:2px}.count strong{font-size:68px}.tl{max-width:520px}}
+@media (min-width:720px){.hero{--sea:88px;--sky:240px}.hero .wrap{padding-block:44px 140px}.hero h1{font-size:76px}.tile{flex-direction:row;align-items:center;gap:12px;padding:14px}.tile svg{margin:0;flex:none}.tile>span{min-width:0;display:flex;flex-direction:column;gap:2px}.count strong{font-size:68px}.tl{max-width:520px}}
 @media (min-width:1080px){nav{display:none}body{padding-bottom:28px}#toast{bottom:24px}#idx{left:max(16px,calc(50% - 320px - 250px))}#idx.open{left:max(16px,calc(50% - 320px - 250px))}}
 @media (prefers-color-scheme: dark){.tile,.acc,.specs li{box-shadow:none}.btn:not(.ghost){box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.btn,.tile,.copy{transition:none}}
