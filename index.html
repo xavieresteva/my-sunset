@@ -975,18 +975,18 @@ var $=function(s){return document.querySelector(s)};
 var L=T.en, D=null, ui={form:null,sent:{},sentAt:{},ops:{}};
 function iso(days){var d=new Date(Date.now()+days*864e5);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function demoData(titular,idm){
-  var es=idm==='es'||idm==='ca', x=function(a,b){return es?a:b};
-  var d={ok:true,v:1,demo:true,estado:'activo',idioma:idm,viaje:{barco:'Lagoon 42 «Alisio»',base:x('Lefkada (ejemplo)','Lefkada (example)'),inicio:iso(150),fin:iso(157),patron:'si',azafata:'si',personas:'8'},pagoDirecto:false,
+  var q={es:0,ca:0,de:2,fr:3,it:4}[idm], x=function(){return arguments[q===undefined?1:q]};   /* es, en, de, fr, it */
+  var d={ok:true,v:1,demo:true,estado:'activo',idioma:idm,viaje:{barco:'Lagoon 42 «Alisio»',base:x('Lefkada (ejemplo)','Lefkada (example)','Lefkada (Beispiel)','Lefkada (exemple)','Lefkada (esempio)'),inicio:iso(150),fin:iso(157),patron:'si',azafata:'si',personas:'8'},pagoDirecto:false,
    pagos:[{n:1,estado:'recibido',importe:4250,vence:iso(-20)},{n:2,estado:'pendiente',importe:4250,vence:iso(105)}],
    crew:{estado:'pendiente',url:titular?'':'https://example.com/crew',incluye:titular?[]:['traslado','extras']},pref:{necesaria:false,recibida:false},
    tareas:[{clave:'pago',n:2,vence:iso(105),importe:4250},{clave:'crew',vence:iso(129)}],
-   contenido:{baseDireccion:x('Marina de Lefkada, pantalán D','Lefkada Marina, pontoon D'),baseMapa:'https://maps.google.com/?q=38.8303,20.7120',baseContacto:x('Oficina del armador (ejemplo)','Owner’s office (example)'),baseTelefono:'+30 000 000 000',checkin:'17:00',checkout:'09:00',
-    extras:[{texto:x('2 paddle surf','2 paddle boards'),donde:x('Se pagan en la base','Paid at the base'),estado:'contratado'}],
-    ofrecidos:[{texto:x('Motor fueraborda para el auxiliar','Outboard engine for the dinghy'),precio:x('90 € / semana','€90 / week')},{texto:x('Kayak doble','Double kayak'),precio:x('120 € / semana','€120 / week')},{texto:'Early check-in (13:00)',precio:''}],
-    enBase:[{texto:x('Paquete obligatorio (limpieza, ropa de cama, gas)','Obligatory pack (cleaning, bed linen, gas)'),importe:x('350 €','€350')},{texto:x('Patrón','Skipper'),importe:x('1.400 €','€1,400')},{texto:x('Fianza','Security deposit'),importe:x('3.000 €','€3,000')}],
-    barco:[{texto:x('Catamarán · 2022 · 12,80 m','Catamaran · 2022 · 12.80 m')},{texto:x('4 cabinas dobles y 4 baños','4 double cabins and 4 bathrooms')},{texto:x('Aire acondicionado','Air conditioning')},{texto:x('Generador','Generator')},{texto:x('Potabilizadora','Watermaker')}],barcoFicha:'https://example.com/ficha-barco',
-    docs:[{titulo:x('Contrato del armador (copia sin datos bancarios)','Owner’s agreement (copy without bank details)'),url:'https://example.com/contrato'},{titulo:x('Itinerario Sunset · Jónico sur','Sunset itinerary · Southern Ionian'),url:'https://example.com/itinerario'}]},
-   actualizado:x('ejemplo','example')};
+   contenido:{baseDireccion:x('Marina de Lefkada, pantalán D','Lefkada Marina, pontoon D','Marina Lefkada, Steg D','Marina de Lefkada, ponton D','Marina di Lefkada, pontile D'),baseMapa:'https://maps.google.com/?q=38.8303,20.7120',baseContacto:x('Oficina del armador (ejemplo)','Owner’s office (example)','Büro des Vercharterers (Beispiel)','Bureau de l’armateur (exemple)','Ufficio dell’armatore (esempio)'),baseTelefono:'+30 000 000 000',checkin:'17:00',checkout:'09:00',
+    extras:[{texto:x('2 paddle surf','2 paddle boards','2 SUP-Boards','2 planches de stand-up paddle','2 SUP'),donde:x('Se pagan en la base','Paid at the base','Zahlung an der Basis','À régler à la base','Si pagano alla base'),estado:'contratado'}],
+    ofrecidos:[{texto:x('Motor fueraborda para el auxiliar','Outboard engine for the dinghy','Außenborder für das Beiboot','Moteur hors-bord pour l’annexe','Motore fuoribordo per il tender'),precio:x('90 € / semana','€90 / week','90 € / Woche','90 € / semaine','90 € / settimana')},{texto:x('Kayak doble','Double kayak','Zweierkajak','Kayak double','Kayak doppio'),precio:x('120 € / semana','€120 / week','120 € / Woche','120 € / semaine','120 € / settimana')},{texto:x('Early check-in (13:00)','Early check-in (13:00)','Früher Check-in (13:00)','Embarquement anticipé (13:00)','Imbarco anticipato (13:00)'),precio:''}],
+    enBase:[{texto:x('Paquete obligatorio (limpieza, ropa de cama, gas)','Obligatory pack (cleaning, bed linen, gas)','Pflichtpaket (Endreinigung, Bettwäsche, Gas)','Forfait obligatoire (nettoyage, linge de lit, gaz)','Pacchetto obbligatorio (pulizia, biancheria da letto, gas)'),importe:x('350 €','€350','350 €','350 €','350 €')},{texto:x('Patrón','Skipper','Skipper','Skipper','Skipper'),importe:x('1.400 €','€1,400','1.400 €','1 400 €','1.400 €')},{texto:x('Fianza','Security deposit','Kaution','Caution','Cauzione'),importe:x('3.000 €','€3,000','3.000 €','3 000 €','3.000 €')}],
+    barco:[{texto:x('Catamarán · 2022 · 12,80 m','Catamaran · 2022 · 12.80 m','Katamaran · 2022 · 12,80 m','Catamaran · 2022 · 12,80 m','Catamarano · 2022 · 12,80 m')},{texto:x('4 cabinas dobles y 4 baños','4 double cabins and 4 bathrooms','4 Doppelkabinen und 4 Bäder','4 cabines doubles et 4 salles d’eau','4 cabine doppie e 4 bagni')},{texto:x('Aire acondicionado','Air conditioning','Klimaanlage','Climatisation','Aria condizionata')},{texto:x('Generador','Generator','Generator','Groupe électrogène','Generatore')},{texto:x('Potabilizadora','Watermaker','Wassermacher','Dessalinisateur','Dissalatore')}],barcoFicha:'https://example.com/ficha-barco',
+    docs:[{titulo:x('Contrato del armador (copia sin datos bancarios)','Owner’s agreement (copy without bank details)','Vertrag des Vercharterers (Kopie ohne Bankdaten)','Contrat de l’armateur (copie sans coordonnées bancaires)','Contratto dell’armatore (copia senza dati bancari)'),url:'https://example.com/contrato'},{titulo:x('Itinerario Sunset · Jónico sur','Sunset itinerary · Southern Ionian','Sunset-Route · Südliches Ionisches Meer','Itinéraire Sunset · sud de la mer Ionienne','Itinerario Sunset · Ionio meridionale'),url:'https://example.com/itinerario'}]},
+   actualizado:x('ejemplo','example','Beispiel','exemple','esempio')};
   if(titular){d.titular={};d.enlaceGrupo=location.href.replace(/#.*$/,'')+'#demo-grupo-'+idm}
   return d;
 }
@@ -999,7 +999,7 @@ function left(d){return Math.round((d-today())/864e5)}
 function f(d,o){return d?d.toLocaleDateString(L.locale,o||{day:'numeric',month:'long'}):''}
 function fy(d){return f(d,{day:'numeric',month:'long',year:'numeric'})}
 function fw(d){return f(d,{weekday:'long',day:'numeric',month:'long'})}
-function eur(n){return Number(n).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function eur(n){return Number(n).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€'}
 function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
 function waUrl(msg){return 'https://wa.me/'+WA+(msg?'?text='+encodeURIComponent(msg):'')}
 function keep(fn){var y=window.scrollY;document.getElementById('app').classList.add('still');fn();window.scrollTo({top:y,behavior:'instant'})}
